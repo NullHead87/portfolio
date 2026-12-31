@@ -1569,10 +1569,10 @@ dialog {
   }
 }
 .skills.strengths {
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   margin-top: 18px;
 }
-@media (max-width: 1000px) {
+@media (max-width: 740px) {
   .skills.strengths {
     grid-template-columns: 1fr;
   }
@@ -1582,4 +1582,8 @@ dialog {
     grid-template-columns: 1fr;
     gap: 5px;
   }
+}
+
+.event p + p {
+  margin-top: 0.75rem;
 }
