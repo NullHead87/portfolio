@@ -272,6 +272,13 @@ const more = [
     "A refuelling log that calculates and charts consumption. React and Redux Toolkit. Try it in Finnish or English in your browser.",
   ],
   [
+    REPO + "powershell",
+    "PowerShell ja käyttäjähallinta",
+    "Paikallisten Windows-käyttäjien luonti CSV-tiedostosta ja käyttäjätilien tarkastusraportti. Luontia voi kokeilla WhatIf-tilassa.",
+    "PowerShell account management",
+    "Create local Windows accounts from a CSV file and export an account review report. Preview account creation with WhatIf.",
+  ],
+  [
     REPO + "cryptography",
     "Satunnaisuus ja entropia",
     "Yksilötyö salausmenetelmien kurssilla: miksi tasaiselta näyttävä bittijono voi silti olla arvattavissa. Mukana Python-simulaatio. Täydet 20 pistettä.",
