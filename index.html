@@ -1478,6 +1478,7 @@
         color: var(--muted);
       }
       .facts {
+        scroll-margin-top: 100px;
         margin: 0;
         border: 1px solid #22415a;
         background: #0a1322;
@@ -1495,6 +1496,7 @@
         border: 0;
       }
       .facts dt {
+        overflow-wrap: anywhere;
         color: var(--accent);
       }
       .facts dd {
@@ -1593,7 +1595,7 @@
           padding: 4px 18px;
         }
         .facts div {
-          grid-template-columns: 90px 1fr;
+          grid-template-columns: 106px minmax(0, 1fr);
         }
       }
       .skills.strengths {
@@ -1603,6 +1605,12 @@
       @media (max-width: 1000px) {
         .skills.strengths {
           grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 380px) {
+        .facts div {
+          grid-template-columns: 1fr;
+          gap: 5px;
         }
       }
     </style>
@@ -1631,14 +1639,14 @@
     <header id="home" class="wrap">
       <div class="console">
         <div class="intro">
-          <div class="mono label" data-en="Cyber security student">Kyberturvallisuuden opiskelija</div>
+          <div class="mono label" data-en="Cybersecurity student">Kyberturvallisuuden opiskelija</div>
           <h1>Kari<br />Jänkälä<b>.</b></h1>
           <p
-            data-en="I am studying ICT engineering at JAMK and looking for an internship or a job in security, auditing or GRC for 2027. I come to the field from a long career in mining and earthworks."
+            data-en="I study ICT engineering at JAMK University of Applied Sciences, specialising in cybersecurity. I’m looking for an internship or a job in information security, auditing or risk management in 2027. I have nearly 20 years of experience in industry, including about 10 years leading a shift team."
           >
-            Opiskelen ICT-insinööriksi JAMKissa ja suuntaudun kyberturvallisuuteen.
-            Etsin vuodelle 2027 harjoittelu- tai työpaikkaa tietoturvan, auditoinnin tai riskienhallinnan parista.
-            Tuon mukanani lähes 20 vuoden työkokemuksen teollisuudesta sekä vahvan käytännön osaamisen ihmisten ja toiminnan johtamisesta.
+            Opiskelen ICT-insinööriksi JAMKissa ja suuntaudun kyberturvallisuuteen. Etsin vuodelle 2027
+            harjoittelu- tai työpaikkaa tietoturvan, auditoinnin tai riskienhallinnan parista. Minulla on
+            lähes 20 vuoden kokemus teollisuudesta, josta noin 10 vuotta vuorotyöryhmän johtamisesta.
           </p>
           <div class="actions">
             <a href="#projects" class="btn btn-primary" data-en="View projects">Katso projektit</a
@@ -1654,19 +1662,16 @@
       <div class="modules">
         <a href="#experience"
           ><strong data-en="~20 yrs">~20 v</strong
-          ><small data-en="of work experience in mining and earthworks"
-            >työkokemusta - ja maanrakennusalalta</small
+          ><small data-en="of experience in mining and earthworks"
+            >työkokemusta kaivos- ja maanrakennusalalta</small
           ></a
         >
         <a href="#strengths"
           ><strong data-en="~10 yrs">~10 v</strong
-          ><small data-en="in charge of a shift team">vuorotyöryhmän johtamista</small></a
+          ><small data-en="leading a shift team">vuorotyöryhmän johtamista</small></a
         >
-        <a href="#own-tools"
-          ><strong>140+</strong
-          ><small data-en="security tools of my own: a vulnerability scanner and an OWASP toolkit"
-            >Suoritettua opintopistettä</small
-          ></a
+        <a href="#studies"
+          ><strong>142</strong><small data-en="ECTS credits completed">suoritettua opintopistettä</small></a
         >
       </div>
     </header>
@@ -1679,9 +1684,9 @@
             </h2>
             <p
               class="section-sub"
-              data-en="Open a project to see the starting point, my own part, the results and the material."
+              data-en="Open a project to see its goals, my contribution, the results and supporting materials."
             >
-              Avaa projekti, niin näet lähtötilanteen, oman osuuteni, tulokset ja aineiston.
+              Avaa projekti ja tutustu tavoitteisiin, omaan osuuteeni, tuloksiin ja aineistoihin.
             </p>
           </div>
           <div class="projects" id="project-list"></div>
@@ -1701,11 +1706,11 @@
                 >
               </h2>
               <p
-                data-en="I have worked in mining and earthworks for nearly 20 years, including about ten years leading a shift team. My responsibilities have included coordinating people and equipment, planning daily operations and working closely with clients."
+                data-en="I have worked in mining and earthworks for nearly 20 years, including about ten years leading a shift team. I have coordinated staffing and equipment, planned daily operations and worked closely with clients."
               >
-                Olen työskennellyt lähes 20 vuotta kaivos- ja maanrakennusalalla, joista noin kymmenen vuotta
-                vuorotyöryhmän vastuuhenkilönä. Työhöni on kuulunut henkilöstön ja kaluston koordinointia,
-                päivittäisen toiminnan suunnittelua sekä tiivistä asiakasyhteistyötä.
+                Olen työskennellyt kaivos- ja maanrakennusalalla lähes 20 vuotta. Siitä noin kymmenen vuotta
+                olen toiminut vuorotyöryhmän vastuuhenkilönä. Olen koordinoinut henkilöstön ja kaluston
+                käyttöä, suunnitellut päivittäistä työtä ja tehnyt tiivistä yhteistyötä asiakkaiden kanssa.
               </p>
               <p
                 data-en="Working in industry has taught me to anticipate risks, make decisions as conditions change and keep operations running. I draw on that experience in cybersecurity."
@@ -1722,14 +1727,23 @@
                 miten niitä voidaan hallita käytännössä.
               </p>
             </div>
-            <dl class="facts">
+            <dl class="facts" id="studies">
               <div>
                 <dt data-en="Studies">Opinnot</dt>
                 <dd
-                  data-en="Bachelor of Engineering, ICT, JAMK<br>Third year, over 120 credits completed<br>Specialising in cyber security"
+                  data-en="BEng in ICT, JAMK (in progress)<br>Year 3 · 142 ECTS credits completed<br>Specialising in cybersecurity"
                 >
-                  ICT-insinööri (AMK), JAMK<br />3. vuosi, yli 140 op suoritettu<br />Suuntautuminen
+                  ICT-insinööriopinnot (AMK), JAMK<br />3. vuosi · 142 op suoritettu<br />Suuntautuminen
                   kyberturvallisuuteen
+                </dd>
+              </div>
+              <div>
+                <dt data-en="Cybersecurity">Kyberturva</dt>
+                <dd
+                  data-en="27 ECTS credits · Weighted average 4.85/5<br>I earned 5/5 in five courses and 4/5 in one."
+                >
+                  27 op · Painotettu keskiarvo 4,85/5<br />Sain viidestä opintojaksosta arvosanan 5/5 ja
+                  yhdestä 4/5.
                 </dd>
               </div>
               <div>
@@ -1738,7 +1752,9 @@
               </div>
               <div>
                 <dt data-en="Location">Sijainti</dt>
-                <dd data-en="Kemi, Finland. Remote, hybrid or on site">Kemi. Etä-, hybridi- tai lähityö</dd>
+                <dd data-en="Kemi, FI · Finland-wide<br>Remote / Hybrid / On-site<br>Open to relocation">
+                  Kemi · Koko Suomi<br />Etä / Hybridi / Lähityö<br />Muuttovalmis
+                </dd>
               </div>
               <div>
                 <dt data-en="Languages">Kielet</dt>
@@ -1760,19 +1776,19 @@
             <article class="skill reveal">
               <h3 data-en="Technical documentation">Tekninen dokumentointi</h3>
               <p
-                data-en="I record work steps and solutions so that others can repeat them. In my studies I have received good feedback on how clear and well structured my reports are."
+                data-en="I document each step and explain my decisions so others can reproduce my work. My instructors have praised the clarity and structure of my reports."
               >
-                Kirjaan työvaiheet ja ratkaisut niin, että muut voivat toistaa ne. Olen saanut opinnoissa
-                hyvää palautetta raporttieni selkeydestä ja rakenteesta.
+                Kirjaan työvaiheet ja perustelen ratkaisuni, jotta muut voivat toistaa työn. Olen saanut
+                opintojen aikana kiitosta raporttieni selkeydestä ja rakenteesta.
               </p>
             </article>
             <article class="skill reveal">
               <h3 data-en="Teamwork under pressure">Yhteistyö ja paineensieto</h3>
               <p
-                data-en="Leading shift work has taught me to communicate clearly, coordinate people and machines, and keep the goal in sight in difficult situations."
+                data-en="Leading a shift team has taught me to communicate clearly, coordinate people and equipment, and stay focused under pressure."
               >
-                Vuorotyön johtaminen on opettanut viestimään selkeästi, sovittamaan ihmisten ja koneiden työt
-                yhteen ja pitämään tavoitteen mielessä vaikeissakin tilanteissa.
+                Vuorotyöryhmän johtaminen on opettanut minua viestimään selkeästi, sovittamaan yhteen
+                henkilöstön ja kaluston käytön sekä pitämään tavoitteen mielessä paineen alla.
               </p>
             </article>
           </div>
@@ -1792,10 +1808,10 @@
             <article class="skill reveal">
               <h3 data-en="Security auditing and testing">Tietoturvan auditointi ja testaus</h3>
               <p
-                data-en="Scanning, validating findings on the host, rating risk and recommending fixes. Grade 5 (the highest) in cyber security courses."
+                data-en="I verify scan findings on the systems under review, assess risks and recommend fixes. I received the highest grade (5/5) in Auditing and Penetration Testing."
               >
-                Skannaus, havaintojen varmistaminen kohteessa, riskin arviointi ja korjaussuositukset.
-                Kyberturvallisuuden kursseista arvosana 5.
+                Tarkistan skannaushavainnot kohdejärjestelmässä, arvioin riskit ja ehdotan korjauksia.
+                Auditoinnin ja penetraatiotestauksen opintojaksosta sain arvosanan 5/5.
               </p>
               <div class="tags">
                 <span class="tag">Nessus</span><span class="tag">Nmap</span><span class="tag">CIS-CAT</span
@@ -1804,7 +1820,7 @@
               </div>
             </article>
             <article class="skill reveal">
-              <h3 data-en="Governance, risk and compliance">Hallinnollinen tietoturva</h3>
+              <h3 data-en="Information security governance">Hallinnollinen tietoturva</h3>
               <p
                 data-en="ISMS planning, asset classification, risk registers, controls and continuity planning."
               >
@@ -1854,10 +1870,10 @@
             <article class="skill reveal">
               <h3 data-en="Databases">Tietokannat</h3>
               <p
-                data-en="Database design, SQL queries and use in applications. Grade 5 (the highest) in the database course."
+                data-en="Database design, SQL queries and database integration in applications. I received the highest grade (5/5) in Databases."
               >
-                Tietokantojen suunnittelu, SQL-kyselyt ja käyttö sovelluksissa. Tietokantakurssista arvosana
-                5.
+                Tietokantojen suunnittelu, SQL-kyselyt ja tietokantojen käyttö sovelluksissa.
+                Tietokannat-opintojakson arvosana 5/5.
               </p>
               <div class="tags">
                 <span class="tag">SQL</span><span class="tag">MySQL</span><span class="tag">PostgreSQL</span
@@ -1878,10 +1894,10 @@
               <div>
                 <h3 data-en="ICT engineering studies · JAMK">ICT-insinööriopinnot (AMK) · JAMK</h3>
                 <p
-                  data-en="Specialising in cyber security: auditing, penetration testing, security management, networks and programming."
+                  data-en="I specialise in cybersecurity. My studies cover auditing, penetration testing, information security management, networking and programming."
                 >
-                  Suuntautuminen kyberturvallisuuteen: auditointi, penetraatiotestaus, tietoturvan johtaminen,
-                  verkot ja ohjelmointi.
+                  Suuntaudun kyberturvallisuuteen. Opintoihini kuuluvat auditointi, penetraatiotestaus,
+                  tietoturvan johtaminen, tietoverkot ja ohjelmointi.
                 </p>
               </div>
             </article>
@@ -1894,7 +1910,8 @@
                 <p
                   data-en="Around 10 years of experience leading a shift team, coordinating personnel and equipment, organising daily operations and working closely with clients."
                 >
-                  Noin 10 vuoden kokemus vuorotyöryhmän johtamisesta, henkilöstön ja kaluston koordinoinnista, päivittäisen toiminnan organisoinnista sekä asiakasyhteistyöstä.
+                  Noin 10 vuoden kokemus vuorotyöryhmän johtamisesta, henkilöstön ja kaluston koordinoinnista,
+                  päivittäisen toiminnan organisoinnista sekä asiakasyhteistyöstä.
                 </p>
               </div>
             </article>
@@ -1903,9 +1920,9 @@
               <div>
                 <h3 data-en="Construction and civil engineering">Rakennus- ja yhdyskuntatekniikka</h3>
                 <p
-                  data-en="University of applied sciences studies, including contract estimating and technical planning."
+                  data-en="I studied construction and civil engineering at a university of applied sciences. My coursework included technical design."
                 >
-                  AMK-opintoja, muun muassa urakkalaskentaa ja teknistä suunnittelua.
+                  Rakennus- ja yhdyskuntatekniikan AMK-opintoja, joihin sisältyi teknistä suunnittelua.
                 </p>
               </div>
             </article>
@@ -2002,14 +2019,14 @@
         },
         en: {
           start: "Starting point",
-          part: "My part",
+          part: "My contribution",
           results: "Results",
           open: "Open project",
           close: "Close",
           toggle: "Vaihda suomeksi",
           pause: "Pause motion",
           play: "Start motion",
-          title: "Kari Jänkälä – cyber security student",
+          title: "Kari Jänkälä – cybersecurity student",
         },
       };
       const projects = [
@@ -2044,7 +2061,7 @@
           en: {
             title: "Security audit of a Windows environment",
             type: "Group work · JAMK 2026",
-            score: "Full points",
+            score: "Full marks",
             desc: "I audited two Windows servers and recorded 25 findings. The most serious was the WSUS vulnerability CVE-2025-59287.",
             start:
               "Our group of five audited the servers, workstations and firewall of a virtual learning environment against a given checklist.",
@@ -2072,7 +2089,7 @@
           fi: {
             title: "Tietoturvan hallintajärjestelmä pilviyritykselle",
             type: "Parityö · JAMK 2026",
-            score: "30 pistettä",
+            score: "Lopputyö · 30 pistettä",
             desc: "Suunnittelimme kuvitteelliselle 90 hengen SaaS-yritykselle ISO/IEC 27001 -standardiin perustuvan hallintajärjestelmän.",
             start:
               "Kuvitteellinen Pilvikeskus Oy tavoittelee ISO/IEC 27001 -sertifiointia. Yrityksellä oli hyviä käytäntöjä, mutta ei hallittua kokonaisuutta.",
@@ -2087,14 +2104,14 @@
             ],
           },
           en: {
-            title: "Security management system for a cloud company",
-            type: "Pair work · JAMK 2026",
-            score: "30 points",
+            title: "Information security management system for a cloud provider",
+            type: "Pair project · JAMK 2026",
+            score: "Final assignment · 30 points",
             desc: "We planned a management system based on ISO/IEC 27001 for a fictional SaaS company with 90 employees.",
             start:
-              "The fictional company Pilvikeskus Oy aims for ISO/IEC 27001 certification. It had good practices but no managed whole.",
+              "The fictional company Pilvikeskus Oy aims for ISO/IEC 27001 certification. It had sound practices in place but lacked a unified approach to managing information security.",
             part: [
-              "We made the plan as a pair from start to finish: scope, risks, controls, continuity and metrics.",
+              "My project partner and I jointly defined the scope, assessed risks, selected controls and planned for continuity and performance monitoring.",
             ],
             results: [
               "A register of 22 risks and a treatment plan for the 13 most serious.",
@@ -2135,10 +2152,10 @@
             title: "OvasjoChallenge penetration test",
             type: "Individual work · JAMK 2026",
             score: "30 / 30",
-            desc: "I tested a training target with no prior information and got from a network scan to administrator rights.",
+            desc: "I assessed a lab system without prior knowledge of its configuration, progressing from a network scan to root access.",
             start:
               "A black-box test in an authorised lab. I was given only the target network, no credentials or documentation.",
-            part: ["I did the testing and the report alone."],
+            part: ["I conducted the assessment and wrote the report independently."],
             results: [
               "I chained several configuration errors and gained root access to the target.",
               "I found seven flags, the checkpoints of the exercise.",
@@ -2156,7 +2173,7 @@
             title: "Vulnerability Scanner API",
             type: "Oma projekti · kehitteillä",
             score: "",
-            desc: "Rajapinta ja selainkäyttöliittymä, joka tarkistaa verkkosivuston tavallisimmat tietoturva-asetukset.",
+            desc: "Kehitän rajapintaa ja selainkäyttöliittymää verkkosivustojen tietoturva-asetusten tarkistamiseen.",
             start:
               "Halusin työkalun, joka kokoaa sivuston perustarkistukset yhteen raporttiin ja selittää havainnot.",
             part: ["Oma projektini. Osa ominaisuuksista on vielä kesken."],
@@ -2170,7 +2187,7 @@
             title: "Vulnerability Scanner API",
             type: "Personal project · in development",
             score: "",
-            desc: "An API and browser interface that checks the most common security settings of a website.",
+            desc: "I’m developing an API and a browser interface for checking website security settings.",
             start:
               "I wanted a tool that collects the basic checks of a site into one report and explains the findings.",
             part: ["My own project. Some features are still unfinished."],
@@ -2237,14 +2254,14 @@
           "Satunnaisuus ja entropia",
           "Yksilötyö salausmenetelmien kurssilla: miksi tasaiselta näyttävä bittijono voi silti olla arvattavissa. Mukana Python-simulaatio. Täydet 20 pistettä.",
           "Randomness and entropy",
-          "Individual work on a cryptography course: why bits that look evenly distributed can still be guessed. Includes a Python simulation. Full 20 points. Report in Finnish.",
+          "Individual work on a cryptography course: why bits that look evenly distributed can still be guessed. Includes a Python simulation. Full marks (20/20). Report in Finnish.",
         ],
         [
           "projects/ecsp1/",
           "ECSP1-projektisuunnitelma",
-          "Projektipäällikön rooli harjoitusprojektissa: verkkokauppa-alustan aikataulu, 1 240 tunnin kustannusarvio, riskit ja vaatimukset selattavana sivustona, englanniksi. Täydet pisteet.",
+          "Projektipäällikön rooli harjoitusprojektissa: verkkokauppa-alustan aikataulu, 1 240 tunnin työmääräarvio, budjetti, riskit ja vaatimukset selattavana sivustona, englanniksi. Täydet pisteet.",
           "ECSP1 project plan",
-          "Project manager role in a course simulation: schedule, 1,240-hour cost estimate, risks and requirements for an e-commerce platform, as a browsable site. Full points.",
+          "Project manager role in a course simulation: schedule, a 1,240-hour effort estimate, budget, risks and requirements for an e-commerce platform, as a browsable site. Full marks.",
         ],
       ];
 
@@ -2305,6 +2322,14 @@
         lang = l;
         document.documentElement.lang = l;
         document.title = T[l].title;
+        $(".nav").setAttribute("aria-label", l === "en" ? "Main navigation" : "Päävalikko");
+        const description =
+          l === "en"
+            ? "ICT engineering student at JAMK specialising in cybersecurity. Security audits, risk management and nearly 20 years of experience in industry."
+            : "Kyberturvallisuuteen suuntautuva ICT-insinööriopiskelija JAMKissa. Tietoturva-auditointeja, riskienhallintaa ja lähes 20 vuoden kokemus teollisuudesta.";
+        $('meta[name="description"]').content = description;
+        $('meta[property="og:description"]').content = description;
+        $('meta[property="og:title"]').content = document.title;
         document.querySelectorAll("[data-en]").forEach((e) => (e.innerHTML = e.dataset[l]));
         const b = $("#lang");
         b.textContent = l === "fi" ? "EN" : "FI";
@@ -2325,7 +2350,13 @@
           } catch {}
         }
       }
-      $("#lang").onclick = () => setLang(lang === "fi" ? "en" : "fi", true);
+      $("#lang").onclick = () => {
+        setLang(lang === "fi" ? "en" : "fi", true);
+        if (nav.classList.contains("open")) {
+          setMenu(false);
+          menu.focus();
+        }
+      };
       let saved;
       try {
         saved = localStorage.getItem("lang");
