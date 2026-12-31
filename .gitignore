@@ -10,3 +10,4 @@ dist/
 .npmrc
 *.log
 .DS_Store
+/games/
