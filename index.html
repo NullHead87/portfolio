@@ -67,7 +67,8 @@ h1{letter-spacing:-.035em;font-size:min(7.7vw,114px);line-height:1.02}@media(max
 <div class="projects" id="project-list"></div>
 <h3 class="more-title" data-en="Other work">Muita töitä</h3><ul class="more" id="more"></ul></div></section>
 <section class="section" id="about"><div class="wrap"><div class="about-grid reveal"><div class="about-text"><h2 class="section-title"><span data-en="From industry">Teollisuudesta</span><br><span class="accent" data-en="to security.">tietoturvaan.</span></h2>
-<p data-en="In mining and earthworks I have led people, planned work, estimated contracts and been responsible for keeping operations running. Safety and risk assessment were part of every working day.">Kaivos- ja maanrakennusalalla olen johtanut ihmisiä, suunnitellut työtä, laskenut urakoita ja vastannut siitä, että toiminta pysyy käynnissä. Turvallisuus ja riskien arviointi ovat kuuluneet jokaiseen työpäivään.</p>
+<p data-en="In mining and earthworks I have led people, coordinated machines and staff, estimated and planned contracts, and worked with customers. Safety and risk assessment were part of every working day.">Kaivos- ja maanrakennusalalla olen johtanut ihmisiä, sovittanut yhteen henkilöstön ja kaluston työt, laskenut ja suunnitellut urakoita ja tehnyt yhteistyötä asiakkaiden kanssa. Turvallisuus ja riskien arviointi ovat kuuluneet jokaiseen työpäivään.</p>
+<p data-en="From that work I bring practical experience of assessing risks, using limited resources, making decisions and keeping operations running to security.">Tuon siitä tietoturvaan käytännön kokemusta riskien arvioinnista, resurssien käytöstä, päätöksenteosta ja toiminnan jatkuvuudesta.</p>
 <p data-en="In security I am most interested in auditing and risk management: finding out what is really wrong, how serious it is and what should be fixed first.">Tietoturvassa minua kiinnostavat eniten auditointi ja riskienhallinta: mikä on oikeasti vialla, kuinka vakavaa se on ja mitä korjataan ensin.</p></div>
 <dl class="facts"><div><dt data-en="Studies">Opinnot</dt><dd data-en="Bachelor of Engineering, ICT, JAMK<br>Third year, over 120 credits completed<br>Specialising in cyber security">ICT-insinööri (AMK), JAMK<br>3. vuosi, yli 120 op suoritettu<br>Suuntautuminen kyberturvallisuuteen</dd></div><div><dt data-en="Looking for">Haen</dt><dd data-en="Internship or job in 2027">Harjoittelua tai työtä vuodelle 2027</dd></div><div><dt data-en="Location">Sijainti</dt><dd data-en="Kemi, Finland. Remote, hybrid or on site">Kemi. Etä-, hybridi- tai lähityö</dd></div><div><dt data-en="Languages">Kielet</dt><dd data-en="Finnish, English, Swedish">Suomi, englanti, ruotsi</dd></div></dl></div>
 <h3 class="more-title" id="strengths" data-en="Strengths">Vahvuudet</h3><div class="skills strengths">
@@ -100,11 +101,12 @@ bars:'<path d="M65 23v90h173M84 101V74h15v27zM116 101V52h15v49zM148 101V69h15v32
 infra:'<path d="M60 44l45-24 45 24-45 24zM60 44v50l45 25 45-25V44M105 68v51M150 44l45-24 45 24-45 24zM150 94l45 25 45-25V44M195 68v51"/>'})
 // Projektirepon osoite. Muuta tämä, jos repon nimi on jokin muu.
 const REPO='https://github.com/NullHead87/ICT-Projects/tree/main/';
+const FILE=REPO.replace('/tree/','/blob/');
 const MAIL='kari.jankala@gmail.com';
 const T={fi:{start:'Lähtötilanne',part:'Oma osuuteni',results:'Tulokset',open:'Avaa projekti',close:'Sulje',toggle:'Switch to English',pause:'Pysäytä liike',play:'Käynnistä liike',title:'Kari Jänkälä – kyberturvallisuuden opiskelija'},
 en:{start:'Starting point',part:'My part',results:'Results',open:'Open project',close:'Close',toggle:'Vaihda suomeksi',pause:'Pause motion',play:'Start motion',title:'Kari Jänkälä – cyber security student'}};
 const projects=[
-{id:'security-audit',art:'network',tags:['Windows Server','WSUS','Nessus','PowerShell'],links:[['Raportit GitHubissa','Reports on GitHub',REPO+'security-audit']],
+{id:'security-audit',art:'network',tags:['Windows Server','WSUS','Nessus','PowerShell'],links:[['Tutki tuloksia','Explore the results','projects/audit/'],['WSUS-raportti','WSUS report',FILE+'security-audit/reports/wsus.md'],['SRV01-raportti','SRV01 report',FILE+'security-audit/reports/srv01.md'],['WS01-raportti','WS01 report',FILE+'security-audit/reports/ws01.md']],
 fi:{title:'Windows-ympäristön tietoturva-auditointi',type:'Ryhmätyö · JAMK 2026',score:'Täydet pisteet',
 desc:'Auditoin kaksi Windows-palvelinta ja kirjasin 25 löydöstä. Vakavin oli WSUS-palvelun haavoittuvuus CVE-2025-59287.',
 start:'Viiden hengen ryhmämme auditoi virtuaalisen oppimisympäristön palvelimet, työasemat ja palomuurin annettua tarkistuslistaa vasten.',
@@ -115,7 +117,7 @@ desc:'I audited two Windows servers and recorded 25 findings. The most serious w
 start:'Our group of five audited the servers, workstations and firewall of a virtual learning environment against a given checklist.',
 part:['I was responsible for the WSUS and SRV01 servers. I audited the workstation WS01 together with a teammate.','I scanned the targets with Nessus and Nmap and checked the results on the servers with PowerShell.'],
 results:['WSUS: 11 findings, SRV01: 14 findings. Five of them were rated high.','I confirmed CVE-2025-59287 (CVSS 9.8) by comparing the DLL version of the service with the fixed version. I did not attempt exploitation.','I found that the update server had not synchronised since October 2023 and had no clients.','Every finding has a risk rating, a validation method and a recommendation.']}},
-{id:'isms',art:'layers',color:'blue',tags:['ISO/IEC 27001','NIST CSF','STRIDE','GDPR'],links:[['Lue suunnitelma','Read the plan',REPO+'isms']],
+{id:'isms',art:'layers',color:'blue',tags:['ISO/IEC 27001','NIST CSF','STRIDE','GDPR'],links:[['Tutki riskejä','Explore the risks','projects/isms/'],['Lue suunnitelma (PDF)','Read the plan (PDF)',FILE+'isms/isms-plan-pilvikeskus.pdf']],
 fi:{title:'Tietoturvan hallintajärjestelmä pilviyritykselle',type:'Parityö · JAMK 2026',score:'30 pistettä',
 desc:'Suunnittelimme kuvitteelliselle 90 hengen SaaS-yritykselle ISO/IEC 27001 -standardiin perustuvan hallintajärjestelmän.',
 start:'Kuvitteellinen Pilvikeskus Oy tavoittelee ISO/IEC 27001 -sertifiointia. Yrityksellä oli hyviä käytäntöjä, mutta ei hallittua kokonaisuutta.',
@@ -176,7 +178,7 @@ $('#more').innerHTML=more.map(m=>{const [n,d]=lang==='fi'?[m[1],m[2]]:[m[3],m[4]
 function openFromHash(){const id=location.hash.startsWith('#project/')&&location.hash.slice(9),p=projects.find(p=>p.id===id);
 if(!p){if(dialog.open)dialog.close();return}
 const x=p[lang],t=T[lang],ul=a=>'<ul>'+a.map(i=>'<li>'+i+'</li>').join('')+'</ul>';
-body.innerHTML=`<div class="project-type">${x.type}${x.score?' · '+x.score:''}</div><h2 id="dialog-title">${x.title}</h2><h3>${t.start}</h3><p>${x.start}</p><h3>${t.part}</h3>${ul(x.part)}<h3>${t.results}</h3>${ul(x.results)}${tagHTML(p.tags)}<div class="actions">${p.links.map(l=>`<a class="btn btn-primary" href="${l[2]}"${l[2].startsWith('http')?' target="_blank" rel="noopener"':''}>${l[lang==='fi'?0:1]}</a>`).join('')}</div>`;
+body.innerHTML=`<div class="project-type">${x.type}${x.score?' · '+x.score:''}</div><h2 id="dialog-title">${x.title}</h2><h3>${t.start}</h3><p>${x.start}</p><h3>${t.part}</h3>${ul(x.part)}<h3>${t.results}</h3>${ul(x.results)}${tagHTML(p.tags)}<div class="actions">${p.links.map((l,i)=>`<a class="btn${i?'':' btn-primary'}" href="${l[2]}"${l[2].startsWith('http')?' target="_blank" rel="noopener"':''}>${l[lang==='fi'?0:1]}</a>`).join('')}</div>`;
 if(!dialog.open)dialog.showModal();dialog.scrollTop=0}
 function pauseLabel(){const b=$('#pause');b.textContent=paused?'▶':'Ⅱ';b.setAttribute('aria-label',T[lang][paused?'play':'pause'])}
 function setLang(l,save){lang=l;document.documentElement.lang=l;document.title=T[l].title;
@@ -191,8 +193,10 @@ addEventListener('hashchange',openFromHash);openFromHash();
 $('.close').onclick=()=>dialog.close();
 dialog.addEventListener('click',e=>{if(e.target!==dialog)return;const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()});
 dialog.addEventListener('close',()=>{if(!location.hash.startsWith('#project/'))return;const id=location.hash.slice(9);try{history.replaceState(null,'',location.pathname+location.search)}catch{}list.querySelector(`[href="#project/${id}"]`)?.focus({preventScroll:true})});
-const menu=$('.menu'),nav=$('.nav-links');menu.onclick=()=>menu.setAttribute('aria-expanded',String(nav.classList.toggle('open')));
-nav.querySelectorAll('a').forEach(a=>a.onclick=()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false')});
+const menu=$('.menu'),nav=$('.nav-links'),setMenu=o=>{nav.classList.toggle('open',o);menu.setAttribute('aria-expanded',String(o))};menu.onclick=()=>setMenu(!nav.classList.contains('open'));
+nav.querySelectorAll('a').forEach(a=>a.onclick=()=>setMenu(false));
+document.addEventListener('pointerdown',e=>{if(nav.classList.contains('open')&&!e.target.closest('.nav'))setMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){setMenu(false);menu.focus()}});
 if('IntersectionObserver'in window&&!reduced){document.documentElement.classList.add('js');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('shown');io.unobserve(e.target)}}),{threshold:.08});document.querySelectorAll('.reveal').forEach(el=>io.observe(el))}
 if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)nav.querySelectorAll('a').forEach(a=>a.classList.toggle('active',a.hash==='#'+e.target.id))}),{rootMargin:'-20% 0px -55% 0px'});document.querySelectorAll('main section,header').forEach(s=>io.observe(s))}
 const progress=$('.progress');function updateProgress(){progress.style.width=(100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight))+'%'}addEventListener('scroll',updateProgress,{passive:true});updateProgress();$('#year').textContent=new Date().getFullYear();
