@@ -72,7 +72,8 @@ const projects = [
         "Viiden hengen ryhmämme auditoi virtuaalisen oppimisympäristön palvelimet, työasemat ja palomuurin annettua tarkistuslistaa vasten.",
       part: [
         "Vastasin WSUS- ja SRV01-palvelimista. Työaseman WS01 auditoin yhdessä ryhmäläisen kanssa.",
-        "Skannasin kohteet Nessuksella ja Nmapilla ja tarkistin havainnot palvelimilla PowerShellillä.",
+        "Käytin auditoinnissa Nessusta ja Nmapia ja tarkistin palvelinten havainnot PowerShellillä.",
+        "Kun Nessus ei enää ollut käytettävissä, kirjoitin skriptin, jolla ajoin WS01-työaseman keskeiset skannaukset yhdellä kertaa.",
       ],
       results: [
         "WSUS: 11 löydöstä, SRV01: 14 löydöstä. Viisi niistä oli riskiltään korkeita.",
@@ -90,7 +91,8 @@ const projects = [
         "Our group of five audited the servers, workstations and firewall of a virtual learning environment against a given checklist.",
       part: [
         "I was responsible for the WSUS and SRV01 servers. I audited the workstation WS01 together with a teammate.",
-        "I scanned the targets with Nessus and Nmap and checked the results on the servers with PowerShell.",
+        "I used Nessus and Nmap during the audit and verified the server findings with PowerShell.",
+        "When Nessus was no longer available, I wrote a script to run the main scans for the WS01 workstation in a single batch.",
       ],
       results: [
         "WSUS: 11 findings, SRV01: 14 findings. Five of them were rated high.",
@@ -270,13 +272,6 @@ const more = [
     "Tankkauspäiväkirja, joka laskee kulutuksen ja piirtää siitä kuvaajan. React ja Redux Toolkit. Kokeile selaimessa suomeksi tai englanniksi.",
     "Fuel Tracker",
     "A refuelling log that calculates and charts consumption. React and Redux Toolkit. Try it in Finnish or English in your browser.",
-  ],
-  [
-    REPO + "powershell",
-    "PowerShell ja käyttäjähallinta",
-    "Paikallisten Windows-käyttäjien luonti CSV-tiedostosta ja käyttäjätilien tarkastusraportti. Luontia voi kokeilla WhatIf-tilassa.",
-    "PowerShell account management",
-    "Create local Windows accounts from a CSV file and export an account review report. Preview account creation with WhatIf.",
   ],
   [
     REPO + "cryptography",
