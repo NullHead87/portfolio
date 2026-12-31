@@ -1,0 +1,244 @@
+.over {
+  grid-template-columns: 1.2fr 1fr;
+}
+.mx {
+  display: grid;
+  grid-template-columns: auto repeat(5, minmax(0, 1fr));
+  gap: 3px;
+  margin-top: 14px;
+}
+.mx > span {
+  color: var(--muted);
+  display: grid;
+  place-items: center;
+  min-height: 26px;
+  min-width: 22px;
+}
+.cell {
+  min-height: 66px;
+  border-radius: 3px;
+  padding: 5px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-content: flex-start;
+  background: color-mix(in srgb, var(--b) var(--p), #0a1322);
+}
+.cell.low {
+  --b: var(--low);
+  --p: 22%;
+}
+.cell.medium {
+  --b: var(--med);
+  --p: 42%;
+}
+.cell.high {
+  --b: var(--high);
+  --p: 62%;
+}
+.cell.critical {
+  --b: var(--crit);
+  --p: 78%;
+}
+#legend .low {
+  background: color-mix(in srgb, var(--low) 22%, #0a1322);
+  outline: 1px solid var(--line);
+}
+#legend .medium {
+  background: color-mix(in srgb, var(--med) 42%, #0a1322);
+}
+#legend .high {
+  background: color-mix(in srgb, var(--high) 62%, #0a1322);
+}
+#legend .critical {
+  background: color-mix(in srgb, var(--crit) 78%, #0a1322);
+}
+.cell button {
+  border: 0;
+  border-radius: 3px;
+  background: #060a13;
+  padding: 3px 7px;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+.cell button:hover {
+  background: #12334a;
+}
+.cell button[aria-pressed="true"] {
+  background: var(--accent);
+  color: #04121a;
+  font-weight: 600;
+}
+.cell button.dim {
+  opacity: 0.3;
+}
+.ax {
+  color: var(--muted);
+  margin: 8px 0 0;
+}
+#detail {
+  position: sticky;
+  top: 16px;
+}
+#detail h2 {
+  margin-bottom: 12px;
+}
+#detail dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 9px 16px;
+}
+#detail dt {
+  color: var(--accent);
+}
+#detail dd {
+  margin: 0;
+}
+#list summary {
+  grid-template-columns: 52px minmax(0, 1fr) 230px 150px;
+}
+.score {
+  font-variant-numeric: tabular-nums;
+}
+.two {
+  grid-template-columns: 1fr 1fr;
+}
+.ctl {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+}
+.ctl li {
+  display: grid;
+  grid-template-columns: 18px 62px minmax(0, 1fr) auto;
+  gap: 4px 10px;
+  padding: 7px 0;
+  border-top: 1px solid var(--line);
+  align-items: baseline;
+}
+.ctl button {
+  background: none;
+  border: 0;
+  padding: 0 0 0 8px;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.s1 {
+  background: var(--c1);
+}
+.s2 {
+  background: var(--c2);
+}
+.s3 {
+  background: var(--c3);
+}
+.tw {
+  overflow-x: auto;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+th,
+td {
+  text-align: left;
+  padding: 9px 16px 9px 0;
+  border-top: 1px solid var(--line);
+  vertical-align: top;
+}
+thead th {
+  border: 0;
+  color: var(--accent);
+  font-weight: 600;
+}
+tbody th {
+  font-weight: 600;
+}
+.rto {
+  display: grid;
+  grid-template-columns: 44px minmax(70px, 1fr);
+  align-items: center;
+  gap: 8px;
+}
+.rto i {
+  display: block;
+  height: 14px;
+  background: var(--c2);
+  border-radius: 0 4px 4px 0;
+}
+.gantt {
+  display: grid;
+  grid-template-columns: minmax(190px, 300px) repeat(12, minmax(34px, 1fr));
+  min-width: 760px;
+  row-gap: 0;
+}
+.gantt > * {
+  border-top: 1px solid var(--line);
+  padding: 8px 0;
+  min-height: 40px;
+}
+.gantt .m {
+  border: 0;
+  color: var(--muted);
+  min-height: 0;
+}
+.gantt .g {
+  border-left: 1px solid #14283a;
+}
+.gantt .b {
+  padding: 0;
+  border: 0;
+  align-self: center;
+  height: 16px;
+  min-height: 0;
+  background: var(--c2);
+  border-radius: 4px;
+  margin: 0 2px;
+}
+.gantt .t {
+  padding-right: 14px;
+  line-height: 1.4;
+}
+@media (max-width: 900px) {
+  .over,
+  .two {
+    grid-template-columns: 1fr;
+  }
+  #detail {
+    position: static;
+  }
+  #list summary {
+    grid-template-columns: 44px minmax(0, 1fr);
+  }
+  #list summary > :nth-child(n + 3) {
+    grid-column: 2;
+  }
+}
+@media (max-width: 480px) {
+  .cell {
+    padding: 3px;
+    min-height: 54px;
+    justify-content: center;
+  }
+  .cell button {
+    padding: 3px 5px;
+  }
+  #detail dl {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+  #detail dd {
+    margin-bottom: 8px;
+  }
+  .ctl li {
+    grid-template-columns: 18px 58px minmax(0, 1fr);
+  }
+  .ctl li > :last-child {
+    grid-column: 3;
+  }
+  .ctl button:first-child {
+    padding-left: 0;
+  }
+}

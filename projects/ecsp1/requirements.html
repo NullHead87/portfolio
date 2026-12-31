@@ -1,574 +1,1555 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#060a13">
-<title>Requirements · ECSP1 project documentation</title><meta name="description" content="ECSP1: project documentation for a planned e-commerce platform. Course simulation at JAMK by Kari Jänkälä.">
-<link rel="stylesheet" href="docs.css"></head><body><a class="skip" href="#content">Skip to content</a>
-<header><div><a class="name" href="index.html">ECSP1 <span>project documentation</span></a><a href="../../">Kari Jänkälä · Portfolio</a></div></header>
-<div class="layout"><aside><nav aria-label="Documents"><ul><li><a href="index.html">Overview</a></li><li><a href="project-plan.html">Project plan</a></li><li><a href="requirements.html" aria-current="page">Requirements</a><ul class="toc"><li><a href="#introduction">Introduction</a></li><li><a href="#primary-stakeholders">Primary stakeholders</a></li><li><a href="#short-description-of-service-solution">Short description of service/solution</a></li><li><a href="#business-requirements-needs">Business Requirements / Needs</a></li><li><a href="#service-stakeholder-profiles">Service Stakeholder Profiles</a></li><li><a href="#service-stakeholder-map">Service Stakeholder Map</a></li><li><a href="#end-user-stories-as-background-information">End User / stories as background information</a></li><li><a href="#customer-end-user-requirements-needs">Customer / End User Requirements/Needs</a></li><li><a href="#selected-customers-journey-paths">Selected Customer&#39;s Journey Paths</a></li><li><a href="#selected-use-cases">Selected use cases</a></li><li><a href="#mockup-customer-feedback-fea048">Mockup: customer feedback (FEA048)</a></li><li><a href="#system-requirements">System Requirements</a></li><li><a href="#functional-requirements-in-general-level">Functional Requirements (In General level)</a></li><li><a href="#non-functional-system-requirements-in-general">Non-Functional System Requirements (In General)</a></li><li><a href="#quality-assurance">Quality Assurance</a></li><li><a href="#standards-and-sources">Standards and sources</a></li></ul></li><li><a href="risk-list.html">Risk list</a></li><li><a href="feature-customer-feedback.html">Feature: customer feedback</a></li></ul></nav></aside>
-<main id="content"><h1 id="requirement-specification">Requirement specification</h1>
-<div class="tw" tabindex="0"><table class="kv">
-<tbody><tr>
-<td align="center">Document</td>
-<td align="center">Requirement Specification</td>
-</tr>
-<tr>
-<td align="center">Specification name:</td>
-<td align="center">Requirement Specification ECSP1 eCommerce Platform</td>
-</tr>
-<tr>
-<td align="center">Author</td>
-<td align="center">Kari Jänkälä</td>
-</tr>
-<tr>
-<td align="center">Version:</td>
-<td align="center">1.0</td>
-</tr>
-<tr>
-<td align="center">Date:</td>
-<td align="center">23.3.2026</td>
-</tr>
-</tbody></table></div>
-<h2 id="introduction">Introduction</h2>
-<p>ECSP1 (eCommerce Server Platform V1.0) is a dynamic eCommerce platform built to provide <a target="_blank" rel="noopener" href="https://prestashop.com">PrestaShop</a> as a service. It is designed to provide businesses with a seamless online selling experience. The platform offers customizable storefronts, secure transactions, and efficient order management. The project aims to develop a functional and user-friendly eCommerce platform system that supports businesses in scaling their online operations effectively. The development team works together to ensure the robustness and security of the platform.</p>
-<h2 id="primary-stakeholders">Primary stakeholders</h2>
-<p>The primary stakeholders for ECSP1 are online businesses and retailers  (Business owners) looking for a secure, scalable, and easy-to-use eCommerce platform. This solution caters to businesses that require customizable storefronts, reliable order processing, and secure transaction management.</p>
-<h2 id="short-description-of-service-solution">Short description of service/solution</h2>
-<p>ECSP1 is a <strong>robust and scalable</strong> eCommerce platform built on <strong>PrestaShop</strong> to empower businesses in the digital marketplace. The solution offers:</p>
-<ul>
-<li><strong>Customizable Storefronts</strong> – Businesses can personalize their online presence.</li>
-<li><strong>Secure Transactions</strong> – Integrated security measures protect user data and payments.</li>
-<li><strong>Efficient Order Management</strong> – Streamlined processing for a smooth shopping experience.</li>
-<li><strong>Scalability</strong> – Designed to support growing businesses with expanding needs.</li>
-</ul>
-<h3 id="target-users">Target Users</h3>
-<ul>
-<li>End Users who would like to use eCommerce services to buy products</li>
-<li>Business Owners who would like to sell products in internet by using feasible solution</li>
-<li>Small to medium-sized businesses seeking an online sales solution.</li>
-<li>Entrepreneurs launching new eCommerce ventures.</li>
-<li>Enterprises requiring a scalable platform for high-volume transactions.</li>
-</ul>
-<h3 id="general-stakeholders">General Stakeholders</h3>
-<ul>
-<li><strong>Investor</strong></li>
-<li><strong>Business Owners</strong></li>
-<li><strong>Customers purchasing from the platform -&gt; End Users</strong></li>
-<li><strong>Platform Development Team</strong> (responsible for updates and security)</li>
-<li><strong>Integration Service Providers</strong> ensuring smooth transactions and external support services for platform</li>
-</ul>
-<h2 id="business-requirements-needs">Business Requirements / Needs</h2>
-<p>The platform must meet several business requirements to ensure success:</p>
-<div class="tw" tabindex="0"><table>
-<thead>
-<tr>
-<th align="center"><strong>ReqID</strong></th>
-<th align="center"><strong>Description</strong></th>
-<th align="center"><strong>Rationale</strong></th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="center">BUSINESS-REQ-01</td>
-<td align="center">Implement user-friendly interface. Design a intuitive and seamless registration and login process that minimizes friction for users</td>
-<td align="center">A user-friendly interface enhances the overall user experience, making it easier for users to interact with the system. An intuitive registration and login process reduces barriers to entry, encouraging more users to sign up and use the platform.</td>
-</tr>
-<tr>
-<td align="center">BUSINESS-REQ-10</td>
-<td align="center">Minimize the risk of data breaches and unauthorized access to sensitive information</td>
-<td align="center">Protecting sensitive information is crucial for maintaining user trust and complying with data protection regulations. Minimizing the risk of data breaches helps prevent financial losses, legal issues, and damage to the company&#39;s reputation.</td>
-</tr>
-<tr>
-<td align="center">BUSINESS-REQ-11</td>
-<td align="center">Maintain a secure and reliable operating environment for all users</td>
-<td align="center">A secure and reliable operating environment ensures that users can access the system without interruptions or security concerns. This stability is essential for user satisfaction and retention.</td>
-</tr>
-<tr>
-<td align="center">BUSINESS-REQ-12</td>
-<td align="center">Improve user trust and confidence in the system&#39;s security</td>
-<td align="center">Building user trust and confidence in the system&#39;s security measures encourages users to engage more with the platform and share sensitive information, knowing it is protected.</td>
-</tr>
-<tr>
-<td align="center">BUSINESS-REQ-31</td>
-<td align="center">Ensure the reliability and availability of customer PrestaShop instances with minimal downtime</td>
-<td align="center">High reliability and availability of PrestaShop instances are critical for business continuity and customer satisfaction. Minimizing downtime ensures that customers can consistently access their online stores, leading to better sales and user experience.</td>
-</tr>
-<tr>
-<td align="center">BUSINESS-REQ-33</td>
-<td align="center">Enable seamless integration of PrestaShop instances with other business applications and services</td>
-<td align="center">Seamless integration with other business applications and services enhances the functionality and efficiency of PrestaShop instances. It allows businesses to streamline operations, improve data flow, and provide a more comprehensive service to their customers.</td>
-</tr>
-<tr>
-<td align="center">BUSINESS-REQ-61</td>
-<td align="center">Ensure comprehensive testing of all user interfaces (frontend and backend)</td>
-<td align="center">Comprehensive testing of user interfaces helps identify and fix issues before they affect users. This ensures a smooth and error-free experience, which is crucial for user satisfaction and system reliability.</td>
-</tr>
-<tr>
-<td align="center">BUSINESS-REQ-63</td>
-<td align="center">Integrate testing into the continuous integration/continuous delivery (CI/CD) pipeline</td>
-<td align="center">Integrating testing into the CI/CD pipeline allows for automated and continuous testing of the system. This helps catch issues early in the development process, reducing the time and cost of fixing bugs and ensuring a higher quality product.</td>
-</tr>
-<tr>
-<td align="center">BUSINESS-REQ-64</td>
-<td align="center">Generate clear and concise test reports with detailed results and metrics</td>
-<td align="center">Clear and concise test reports provide valuable insights into the system&#39;s performance and quality. Detailed results and metrics help stakeholders make informed decisions and prioritize improvements.</td>
-</tr>
-</tbody></table></div>
-<h2 id="service-stakeholder-profiles">Service Stakeholder Profiles</h2>
-<div class="tw" tabindex="0"><table>
-<thead>
-<tr>
-<th align="center"><strong>ID</strong></th>
-<th align="center">Stakeholder/Profile</th>
-<th align="center">Description</th>
-<th align="center">Motivation/Rationale</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="center">PROF1</td>
-<td align="center">Business Owner</td>
-<td align="center">A merchant or company representative who wants to use the platform to sell products online</td>
-<td align="center">Business growth and revenue</td>
-</tr>
-<tr>
-<td align="center">PROF2</td>
-<td align="center">End User / Customer</td>
-<td align="center">A person who buys products from an online store built on the platform</td>
-<td align="center">Easy and secure shopping experience</td>
-</tr>
-<tr>
-<td align="center">PROF3</td>
-<td align="center">Administrator</td>
-<td align="center">Person responsible for system administration, configuration, and operational support</td>
-<td align="center">Reliable service operation</td>
-</tr>
-<tr>
-<td align="center">PROF4</td>
-<td align="center">Product Owner</td>
-<td align="center">Person responsible for defining priorities and aligning business needs with development</td>
-<td align="center">Business value and feature prioritization</td>
-</tr>
-</tbody></table></div>
-<h2 id="service-stakeholder-map">Service Stakeholder Map</h2>
-<p>The diagram shows the stakeholders who use the service or benefit from it.</p>
-<div class="dg" tabindex="0"><svg aria-label="Six stakeholder groups around the ECSP1 service" xmlns="http://www.w3.org/2000/svg" id="d4" class="mermaid mermaid-flowchart" viewBox="0 0 561 565" width="100%" role="img" aria-roledescription="flowchart" data-mermaid-version="13.0.0" style="min-width:561px;max-width:561px;--_ff:var(--mermaid-fontFamily,Arial, sans-serif);--_fs:var(--mermaid-fontSize,16px);--_mb:var(--mermaid-mainBkg,var(--_p));--_p:var(--mermaid-primaryColor,#12283d);--_nb:var(--mermaid-nodeBorder,var(--_pb));--_pb:var(--mermaid-primaryBorderColor,#50e7ff);--_nt:var(--mermaid-nodeTextColor,color(from color(from var(--_mb) srgb-linear clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.175001)*1e9,1) 0 0 / 1) srgb calc(0.905882 + -0.866667*r) calc(0.933333 + -0.858824*r) calc(0.956863 + -0.823529*r)));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,#7fa3bd);--_ah:var(--mermaid-arrowheadColor,var(--_l));--_feb:var(--mermaid-flowchartEdgeLabelBackground,var(--_el));--_el:var(--mermaid-edgeLabelBackground,#0a1322);--_fel:var(--mermaid-flowchartEdgeLabelColor,color(from color(from var(--_feb) srgb-linear clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.149266)*1e9,1) clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.175)*1e9,1) 0 / 1) srgb calc(0.905882 + 0.094118*r + -1*g) calc(0.933333 + 0.066667*r + -1*g) calc(0.956863 + 0.043137*r + -1*g)))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_BO_E_0" data-ast="e:BO&gt;E"><path d="M188,31.5L399.03,31.5A5,5 0 0,1 404.03,36.5L404.03,231.82A5,5 0 0,0 409.03,236.82L434.42,236.82" fill="none"/><path class="marker" d="M441.42,236.82L433.42,240.82L433.42,232.82Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_EU_E_0" data-ast="e:EU&gt;E"><path d="M188,128.5L389.03,128.5A5,5 0 0,1 394.03,133.5L394.03,246.69A5,5 0 0,0 399.03,251.69L426.19,251.69" fill="none"/><path class="marker" d="M433.19,251.69L425.19,255.69L425.19,247.69Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_AD_E_0" data-ast="e:AD&gt;E"><path d="M188,225.5L379.03,225.5A5,5 0 0,1 384.03,230.5L384.03,261.56A5,5 0 0,0 389.03,266.56L422.48,266.56" fill="none"/><path class="marker" d="M429.48,266.56L421.48,270.56L421.48,262.56Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_PO_E_0" data-ast="e:PO&gt;E"><path d="M188,322.5L379.03,322.5A5,5 0 0,0 384.03,317.5L384.03,286.44A5,5 0 0,1 389.03,281.44L422.48,281.44" fill="none"/><path class="marker" d="M429.48,281.44L421.48,285.44L421.48,277.44Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_PP_E_0" data-ast="e:PP&gt;E"><path d="M188,428L389.03,428A5,5 0 0,0 394.03,423L394.03,301.31A5,5 0 0,1 399.03,296.31L426.19,296.31" fill="none"/><path class="marker" d="M433.19,296.31L425.19,300.31L425.19,292.31Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_HP_E_0" data-ast="e:HP&gt;E"><path d="M188,533.5L399.03,533.5A5,5 0 0,0 404.03,528.5L404.03,316.18A5,5 0 0,1 409.03,311.18L434.42,311.18" fill="none"/><path class="marker" d="M441.42,311.18L433.42,315.18L433.42,307.18Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"><g class="edgeLabel" data-id="L_BO_E_0"><rect x="228.63" y="19" width="118.28" height="25" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="287.77" y="37" text-anchor="middle">operates store</text></g><g class="edgeLabel" data-id="L_EU_E_0"><rect x="229.96" y="116" width="115.61" height="25" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="287.77" y="134" text-anchor="middle">buys products</text></g><g class="edgeLabel" data-id="L_AD_E_0"><rect x="219.3" y="213" width="136.94" height="25" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="287.77" y="231" text-anchor="middle">manages system</text></g><g class="edgeLabel" data-id="L_PO_E_0"><rect x="221.52" y="310" width="132.5" height="25" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="287.77" y="328" text-anchor="middle">defines priorities</text></g><g class="edgeLabel" data-id="L_PP_E_0"><rect x="209.5" y="415.5" width="156.53" height="25" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="287.77" y="433.5" text-anchor="middle">payment integration</text></g><g class="edgeLabel" data-id="L_HP_E_0"><rect x="222.41" y="521" width="130.72" height="25" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="287.77" y="539" text-anchor="middle">hosting services</text></g></g><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="BO" data-ast="n:BO" transform="translate(98,31.5)"><rect x="-90" y="-23.5" width="180" height="47" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5.5" text-anchor="middle">Business owner</text></g><g class="node default" data-id="E" data-ast="n:E" transform="translate(491,274)"><circle r="61.96" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5.5" text-anchor="middle">ECSP1 service</text></g><g class="node default" data-id="EU" data-ast="n:EU" transform="translate(98,128.5)"><rect x="-90" y="-23.5" width="180" height="47" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5.5" text-anchor="middle">End user</text></g><g class="node default" data-id="AD" data-ast="n:AD" transform="translate(98,225.5)"><rect x="-90" y="-23.5" width="180" height="47" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5.5" text-anchor="middle">Administrator</text></g><g class="node default" data-id="PO" data-ast="n:PO" transform="translate(98,322.5)"><rect x="-90" y="-23.5" width="180" height="47" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5.5" text-anchor="middle">Product owner</text></g><g class="node default" data-id="PP" data-ast="n:PP" transform="translate(98,428)"><rect x="-90" y="-32" width="180" height="64" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-3">Payment</tspan><tspan x="0" y="14">provider</tspan></text></g><g class="node default" data-id="HP" data-ast="n:HP" transform="translate(98,533.5)"><rect x="-90" y="-23.5" width="180" height="47" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5.5" text-anchor="middle">Hosting provider</text></g></g></svg></div>
-<h2 id="end-user-stories-as-background-information">End User / stories as background information</h2>
-<p>Understanding potential users helps design the service effectively. Customer stories provide insights into how users interact with the platform.</p>
-<p><strong>Platform customers</strong></p>
-<ul>
-<li><p>Annukka Rosenleh (End User), a grandmother, wants to buy a Lego toy for her grandson. She logs onto ECSP1, browses the toy category, and selects a product. She reads customer reviews, applies a discount code, and completes the transaction using PayPal. She tracks the delivery status through the platform and receives her package on time, ensuring a satisfying shopping experience.</p>
-</li>
-<li><p>Rami Nieminen [Business Owner], a small business owner, is looking for a platform to sell his handmade leather products. He signs up for ECSP1, customizes his storefront, and integrates local payment options. Within weeks, his sales increase due to the platform’s SEO optimization and secure checkout process.</p>
-</li>
-</ul>
-<h2 id="customer-end-user-requirements-needs">Customer / End User Requirements/Needs</h2>
-<div class="tw" tabindex="0"><table>
-<thead>
-<tr>
-<th align="center">ReqID</th>
-<th align="center">Description</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="center">CUSTOMER-REQ-0001</td>
-<td align="center">As a End User, I want to use Gmail authentication for easy login.</td>
-</tr>
-<tr>
-<td align="center">CUSTOMER-REQ-0002</td>
-<td align="center">As a End User, I need to track my order status in real-time.</td>
-</tr>
-<tr>
-<td align="center">CUSTOMER-REQ-0003</td>
-<td align="center">As a Business Owner, I want an intuitive dashboard to track sales and inventory.</td>
-</tr>
-<tr>
-<td align="center">CUSTOMER-REQ-0004</td>
-<td align="center">As a End User, I expect secure checkout with selected payment Gateway</td>
-</tr>
-<tr>
-<td align="center">CUSTOMER-REQ-0005</td>
-<td align="center">As an End User, I want the service to load quickly on both desktop and mobile devices.</td>
-</tr>
-<tr>
-<td align="center">CUSTOMER-REQ-0006</td>
-<td align="center">As a Business Owner, I want to manage products and inventory easily.</td>
-</tr>
-<tr>
-<td align="center">CUSTOMER-REQ-0007</td>
-<td align="center">As an End User, I want clear order confirmation and delivery tracking.</td>
-</tr>
-<tr>
-<td align="center">CUSTOMER-REQ-0008</td>
-<td align="center">As a Business Owner, I want to collect customer feedback to improve the service.</td>
-</tr>
-</tbody></table></div>
-<h2 id="selected-customers-journey-paths">Selected Customer&#39;s Journey Paths</h2>
-<p>The following diagram illustrates the typical journey of a end user on ECSP1, from browsing products to tracking their order. Each step represents a key phase in the user experience, ensuring a smooth and seamless purchasing process.</p>
-<div class="dg" tabindex="0"><svg aria-label="Customer journey from browsing to feedback" xmlns="http://www.w3.org/2000/svg" id="d5" class="mermaid mermaid-state statediagram" viewBox="0 0 195 825" width="100%" role="img" aria-roledescription="stateDiagram" data-mermaid-version="13.0.0" style="min-width:195px;max-width:195px;--_ff:var(--mermaid-fontFamily,Arial, sans-serif);--_fs:var(--mermaid-fontSize,16px);--_sw:var(--mermaid-strokeWidth,1px);--_sbg:var(--mermaid-stateBkg,var(--_mb));--_mb:var(--mermaid-mainBkg,var(--_p));--_p:var(--mermaid-primaryColor,#12283d);--_nb:var(--mermaid-nodeBorder,var(--_pb));--_pb:var(--mermaid-primaryBorderColor,#50e7ff);--_stx:var(--mermaid-stateLabelColor,#e7eef4);--_trc:var(--mermaid-transitionColor,#7fa3bd);--_l:var(--mermaid-lineColor,#7fa3bd);--_ah:var(--mermaid-arrowheadColor,var(--_l));--_seb:var(--mermaid-stateEdgeLabelBackground,var(--_el));--_el:var(--mermaid-edgeLabelBackground,#0a1322);--_tlc:var(--mermaid-transitionLabelColor,#e7eef4)" font-family="var(--_ff)" font-size="var(--_fs)"><g class="clusters"/><g class="edgePaths" fill="none" stroke="var(--_trc)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="transition edge-thickness-normal edge-pattern-solid" data-id="edge0" data-ast="e:[*]start&gt;Browsing"><path d="M97.38,22L97.38,65"/><path class="marker" d="M97.38,72L93.38,64L101.38,64Z" fill="var(--_ah)" stroke="none"/></g><g class="transition edge-thickness-normal edge-pattern-solid" data-id="edge1" data-ast="e:Browsing&gt;AddingToCart"><path d="M97.38,105L97.38,173"/><path class="marker" d="M97.38,180L93.38,172L101.38,172Z" fill="var(--_ah)" stroke="none"/></g><g class="transition edge-thickness-normal edge-pattern-solid" data-id="edge2" data-ast="e:AddingToCart&gt;Checkout"><path d="M97.38,213L97.38,281"/><path class="marker" d="M97.38,288L93.38,280L101.38,280Z" fill="var(--_ah)" stroke="none"/></g><g class="transition edge-thickness-normal edge-pattern-solid" data-id="edge3" data-ast="e:Checkout&gt;PaymentProcessing"><path d="M97.38,321L97.38,389"/><path class="marker" d="M97.38,396L93.38,388L101.38,388Z" fill="var(--_ah)" stroke="none"/></g><g class="transition edge-thickness-normal edge-pattern-solid" data-id="edge4" data-ast="e:PaymentProcessing&gt;OrderConfirmation"><path d="M97.38,429L97.38,497"/><path class="marker" d="M97.38,504L93.38,496L101.38,496Z" fill="var(--_ah)" stroke="none"/></g><g class="transition edge-thickness-normal edge-pattern-solid" data-id="edge5" data-ast="e:OrderConfirmation&gt;Tracking"><path d="M97.38,537L97.38,605"/><path class="marker" d="M97.38,612L93.38,604L101.38,604Z" fill="var(--_ah)" stroke="none"/></g><g class="transition edge-thickness-normal edge-pattern-solid" data-id="edge6" data-ast="e:Tracking&gt;Feedback"><path d="M97.38,645L97.38,713"/><path class="marker" d="M97.38,720L93.38,712L101.38,712Z" fill="var(--_ah)" stroke="none"/></g><g class="transition edge-thickness-normal edge-pattern-solid" data-id="edge7" data-ast="e:Feedback&gt;[*]end"><path d="M97.38,753L97.38,796"/><path class="marker" d="M97.38,803L93.38,795L101.38,795Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"><g class="edgeLabel" data-id="edge1"><rect x="41.8" y="126.5" width="111.14" height="25" rx="6" fill="var(--_seb)" stroke="var(--_trc)" stroke-width="1"/><text fill="var(--_tlc)" x="97.38" y="144.5" text-anchor="middle">Selects items</text></g><g class="edgeLabel" data-id="edge2"><rect x="13.78" y="234.5" width="167.2" height="25" rx="6" fill="var(--_seb)" stroke="var(--_trc)" stroke-width="1"/><text fill="var(--_tlc)" x="97.38" y="252.5" text-anchor="middle">Proceeds to payment</text></g><g class="edgeLabel" data-id="edge3"><rect x="8" y="342.5" width="178.75" height="25" rx="6" fill="var(--_seb)" stroke="var(--_trc)" stroke-width="1"/><text fill="var(--_tlc)" x="97.38" y="360.5" text-anchor="middle">Enters payment details</text></g><g class="edgeLabel" data-id="edge4"><rect x="29.36" y="450.5" width="136.04" height="25" rx="6" fill="var(--_seb)" stroke="var(--_trc)" stroke-width="1"/><text fill="var(--_tlc)" x="97.38" y="468.5" text-anchor="middle">Order successful</text></g><g class="edgeLabel" data-id="edge5"><rect x="32.47" y="558.5" width="129.81" height="25" rx="6" fill="var(--_seb)" stroke="var(--_trc)" stroke-width="1"/><text fill="var(--_tlc)" x="97.38" y="576.5" text-anchor="middle">Follows delivery</text></g><g class="edgeLabel" data-id="edge6"><rect x="34.23" y="666.5" width="126.28" height="25" rx="6" fill="var(--_seb)" stroke="var(--_trc)" stroke-width="1"/><text fill="var(--_tlc)" x="97.38" y="684.5" text-anchor="middle">Gives feedback</text></g></g><g class="nodes" fill="var(--_stx)"><g class="node default" data-id="root_start" data-ast="n:[*]start" transform="translate(97.38,15)"><circle class="state-start" cx="0" cy="0" r="7" fill="var(--_l)" stroke="var(--_l)"/></g><g class="node statediagram-state" data-id="Browsing" data-ast="n:Browsing" transform="translate(97.38,88.5)"><rect x="-68" y="-16.5" width="136" height="33" rx="5" fill="var(--_sbg)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5.5" text-anchor="middle">Browsing</text></g><g class="node statediagram-state" data-id="AddingToCart" data-ast="n:AddingToCart" transform="translate(97.38,196.5)"><rect x="-68" y="-16.5" width="136" height="33" rx="5" fill="var(--_sbg)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5.5" text-anchor="middle">AddingToCart</text></g><g class="node statediagram-state" data-id="Checkout" data-ast="n:Checkout" transform="translate(97.38,304.5)"><rect x="-68" y="-16.5" width="136" height="33" rx="5" fill="var(--_sbg)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5.5" text-anchor="middle">Checkout</text></g><g class="node statediagram-state" data-id="PaymentProcessing" data-ast="n:PaymentProcessing" transform="translate(97.38,412.5)"><rect x="-79.14" y="-16.5" width="158.29" height="33" rx="5" fill="var(--_sbg)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5.5" text-anchor="middle">PaymentProcessing</text></g><g class="node statediagram-state" data-id="OrderConfirmation" data-ast="n:OrderConfirmation" transform="translate(97.38,520.5)"><rect x="-73.8" y="-16.5" width="147.6" height="33" rx="5" fill="var(--_sbg)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5.5" text-anchor="middle">OrderConfirmation</text></g><g class="node statediagram-state" data-id="Tracking" data-ast="n:Tracking" transform="translate(97.38,628.5)"><rect x="-68" y="-16.5" width="136" height="33" rx="5" fill="var(--_sbg)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5.5" text-anchor="middle">Tracking</text></g><g class="node statediagram-state" data-id="Feedback" data-ast="n:Feedback" transform="translate(97.38,736.5)"><rect x="-68" y="-16.5" width="136" height="33" rx="5" fill="var(--_sbg)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5.5" text-anchor="middle">Feedback</text></g><g class="node default" data-id="root_end" data-ast="n:[*]end" transform="translate(97.38,810)"><circle class="state-end" cx="0" cy="0" r="7" fill="var(--_sbg)" stroke="var(--_l)" stroke-width="2"/><circle class="end-state-inner" cx="0" cy="0" r="2.5" fill="var(--_nb)" stroke="var(--_nb)" stroke-width="2"/></g></g></svg></div>
-<h2 id="selected-use-cases">Selected use cases</h2>
-<div class="tw" tabindex="0"><table>
-<thead>
-<tr>
-<th>End user</th>
-<th>Admin user</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>UC1 Log in to the platform</td>
-<td>UC11 Process order</td>
-</tr>
-<tr>
-<td>UC2 Place order</td>
-<td>UC12 Update order status</td>
-</tr>
-<tr>
-<td>UC3 Register</td>
-<td>UC13 Cancel order</td>
-</tr>
-<tr>
-<td>UC4 View order status</td>
-<td>UC14 Generate sales report</td>
-</tr>
-<tr>
-<td>UC5 Select payment method</td>
-<td>UC15 View analytics dashboard</td>
-</tr>
-</tbody></table></div>
-<h2 id="mockup-customer-feedback-fea048">Mockup: customer feedback (FEA048)</h2>
-<p>The mockup for the customer feedback feature has been designed using Figma.</p>
-<p>It represents the feedback modal that allows users to:</p>
-<ul>
-<li>Rate the service</li>
-<li>Submit written feedback</li>
-<li>Upload screenshots</li>
-<li>Provide contact information</li>
-</ul>
-<p><img loading="lazy" src="images/feedback-mockup.png" alt="Feedback form with a star rating, a text field, an optional screenshot and an optional email address"></p>
-<p>The feature is described in <a href="feature-customer-feedback.html">FEA048</a>.</p>
-<h2 id="system-requirements">System Requirements</h2>
-<div class="tw" tabindex="0"><table>
-<thead>
-<tr>
-<th align="center">RequirementsID</th>
-<th align="center">Description</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="center">SYSTEM-HW-REQ-0002</td>
-<td align="center">The main services must be at least duplicated N + 1</td>
-</tr>
-<tr>
-<td align="center">SYSTEM-HW-REQ-0003</td>
-<td align="center">Server memory capacity&gt; 16GB</td>
-</tr>
-<tr>
-<td align="center">SYSTEM-HW-REQ-0004</td>
-<td align="center">Intel / AMD x64 processor</td>
-</tr>
-<tr>
-<td align="center">SYSTEM-HW-REQ-0005</td>
-<td align="center">The service must support Docker-based deployment</td>
-</tr>
-<tr>
-<td align="center">SYSTEM-HW-REQ-0006</td>
-<td align="center">The database service must be compatible with MariaDB</td>
-</tr>
-<tr>
-<td align="center">SYSTEM-HW-REQ-0007</td>
-<td align="center">The system must support HTTPS in production</td>
-</tr>
-<tr>
-<td align="center">SYSTEM-HW-REQ-0008</td>
-<td align="center">The service must support automated backup and recovery procedures</td>
-</tr>
-</tbody></table></div>
-<h3 id="constraints-and-standards-that-affect-on-service-design">Constraints and standards that affect on service design</h3>
-<div class="tw" tabindex="0"><table>
-<thead>
-<tr>
-<th align="center">ConstReqId</th>
-<th align="center">Description</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="center">CONSTRAINT-REQ-S001</td>
-<td align="center">The service and personal data processing must comply with GDPR requirements.</td>
-</tr>
-<tr>
-<td align="center">CONSTRAINT-REQ-S002</td>
-<td align="center">The platform must support EU accessibility requirements.</td>
-</tr>
-<tr>
-<td align="center">CONSTRAINT-REQ-S003</td>
-<td align="center">The technical baseline must remain based on PrestaShop as required by the client.</td>
-</tr>
-<tr>
-<td align="center">CONSTRAINT-REQ-S004</td>
-<td align="center">The service must be hosted within an environment that supports secure production operation.</td>
-</tr>
-</tbody></table></div>
-<h3 id="main-features">Main features</h3>
-<p>Priorities: P1 mandatory, P3 required, P5 nice to have.</p>
-<div class="tw" tabindex="0"><table>
-<thead>
-<tr>
-<th align="center">Feature</th>
-<th align="center">Priority</th>
-<th align="center">Description</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="center">FEA002</td>
-<td align="center">P1</td>
-<td align="center">Secure payment process</td>
-</tr>
-<tr>
-<td align="center">FEA003</td>
-<td align="center">P3</td>
-<td align="center">User registration and authentication</td>
-</tr>
-<tr>
-<td align="center">FEA010</td>
-<td align="center">P3</td>
-<td align="center">Security notifications and monitoring</td>
-</tr>
-<tr>
-<td align="center">FEA021</td>
-<td align="center">P3</td>
-<td align="center">Deployment and rollback support</td>
-</tr>
-<tr>
-<td align="center">FEA031</td>
-<td align="center">P1</td>
-<td align="center">Easy online store setup</td>
-</tr>
-<tr>
-<td align="center">FEA181</td>
-<td align="center">P5</td>
-<td align="center">Extended analytics and reporting</td>
-</tr>
-</tbody></table></div>
-<h2 id="functional-requirements-in-general-level">Functional Requirements (In General level)</h2>
-<div class="tw" tabindex="0"><table>
-<thead>
-<tr>
-<th align="center">ReqID</th>
-<th align="left">Description</th>
-<th align="center">Feature/Domain</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="center">FUNC-REQ-C0001</td>
-<td align="left">User is able to pay with VISA</td>
-<td align="center">FEA004</td>
-</tr>
-<tr>
-<td align="center">FUNC-REQ-C0002</td>
-<td align="left">User is able to pay with Debit Card</td>
-<td align="center">FEA004</td>
-</tr>
-<tr>
-<td align="center">FUNC-REQ-C0003</td>
-<td align="left">User is able to change paying method</td>
-<td align="center">FEA004</td>
-</tr>
-<tr>
-<td align="center">FUNC-REQ-C0004</td>
-<td align="left">User is asked to accept payment minimum 2 times before acceptance</td>
-<td align="center">FEA004</td>
-</tr>
-<tr>
-<td align="center">FUNC-REQ-C0005</td>
-<td align="left">User is able to reset password securely</td>
-<td align="center">FEA003</td>
-</tr>
-<tr>
-<td align="center">FUNC-REQ-C0006</td>
-<td align="left">Business owner is able to manage products and inventory</td>
-<td align="center">FEA031</td>
-</tr>
-<tr>
-<td align="center">FUNC-REQ-C0007</td>
-<td align="left">Customer is able to submit service feedback</td>
-<td align="center"><a href="feature-customer-feedback.html">FEA048</a></td>
-</tr>
-<tr>
-<td align="center">FUNC-REQ-C0008</td>
-<td align="left">Administrator is able to review collected feedback</td>
-<td align="center"><a href="feature-customer-feedback.html">FEA048</a></td>
-</tr>
-</tbody></table></div>
-<h2 id="non-functional-system-requirements-in-general">Non-Functional System Requirements (In General)</h2>
-<div class="tw" tabindex="0"><table>
-<thead>
-<tr>
-<th align="center">ReqID</th>
-<th align="center">Category/Domain/Feature</th>
-<th align="center">Description</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="center">NON-FUNC-NR-0001</td>
-<td align="center">Performance</td>
-<td align="center">The system must support scaling up to higher loads (up to 100 000 users) as defined in business requirements.</td>
-</tr>
-<tr>
-<td align="center">NON-FUNC-NR-0002</td>
-<td align="center">Accessibility</td>
-<td align="center">The user interface must support accessibility principles and clear navigation.</td>
-</tr>
-<tr>
-<td align="center">NON-FUNC-NR-0003</td>
-<td align="center">Security</td>
-<td align="center">The service must use secure authentication and encrypted communication.</td>
-</tr>
-<tr>
-<td align="center">NON-FUNC-NR-0004</td>
-<td align="center">Availability</td>
-<td align="center">The service must support 24/7 operation with agreed SLA targets.</td>
-</tr>
-<tr>
-<td align="center">NON-FUNC-NR-0005</td>
-<td align="center">Maintainability</td>
-<td align="center">The system must support container-based deployment and maintainable documentation.</td>
-</tr>
-</tbody></table></div>
-<h3 id="performance-scalability-requirements">Performance / Scalability Requirements</h3>
-<p>Performance requirements in a software service context define how well the software system accomplishes certain functions under specific conditions.</p>
-<div class="tw" tabindex="0"><table>
-<thead>
-<tr>
-<th align="center">ReqID</th>
-<th align="center">Domain/Feature</th>
-<th align="center">Description</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="center">PERF-REQ-0000</td>
-<td align="center"><strong>Response Time</strong></td>
-<td align="center">The service should respond to requests within a specified time frame under normal load conditions &lt; 2 s</td>
-</tr>
-<tr>
-<td align="center">PERF-REQ-0001</td>
-<td align="center"><strong>Throughput</strong></td>
-<td align="center">The gateway service should be able to handle a certain number of requests per second without degradation of performance</td>
-</tr>
-<tr>
-<td align="center">PERF-REQ-0002</td>
-<td align="center"><strong>Scalability</strong></td>
-<td align="center">The service should be able to scale up to handle increased load, either by adding more resources (vertical scaling) or by distributing the load across multiple instances (horizontal scaling)</td>
-</tr>
-<tr>
-<td align="center">PERF-REQ-0003</td>
-<td align="center"><strong>Availability</strong></td>
-<td align="center">The service should achieve at least 99% availability according to the agreed SLA target</td>
-</tr>
-<tr>
-<td align="center">PERF-REQ-0004</td>
-<td align="center"><strong>Daily User Volume</strong></td>
-<td align="center">The service should support approximately 10 000 daily users in normal business use.</td>
-</tr>
-<tr>
-<td align="center">PERF-REQ-0005</td>
-<td align="center"><strong>Concurrent Usage</strong></td>
-<td align="center">The platform should support at least 100 simultaneous users under normal conditions and be designed for future scaling.</td>
-</tr>
-</tbody></table></div>
-<h3 id="security-requirements">Security Requirements</h3>
-<div class="tw" tabindex="0"><table>
-<thead>
-<tr>
-<th align="left">ReqID</th>
-<th align="center">Domain/Feature</th>
-<th align="center">Description</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left">SECURITY-REQ-0001</td>
-<td align="center">Secure Communication</td>
-<td align="center">All communication between users, services, and integrations must be encrypted.</td>
-</tr>
-<tr>
-<td align="left">SECURITY-REQ-0002</td>
-<td align="center">Authentication</td>
-<td align="center">Only authorized users may access restricted functions of the system.</td>
-</tr>
-<tr>
-<td align="left">SECURITY-REQ-0003</td>
-<td align="center">Data Integrity</td>
-<td align="center">The system must protect order, payment, and user data from unauthorized modification.</td>
-</tr>
-<tr>
-<td align="left">SECURITY-REQ-0004</td>
-<td align="center">Password Security</td>
-<td align="center">Passwords must be stored using strong hashing mechanisms.</td>
-</tr>
-<tr>
-<td align="left">SECURITY-REQ-0005</td>
-<td align="center">Access Control</td>
-<td align="center">Administrative actions must be restricted to authorized roles only.</td>
-</tr>
-<tr>
-<td align="left">SECURITY-REQ-0006</td>
-<td align="center">Vulnerability Management</td>
-<td align="center">The service must support regular vulnerability scanning and mitigation tracking.</td>
-</tr>
-<tr>
-<td align="left">SECURITY-REQ-0007</td>
-<td align="center">Logging</td>
-<td align="center">Security-relevant events must be logged for monitoring and troubleshooting.</td>
-</tr>
-</tbody></table></div>
-<h3 id="accessibility-requirements">Accessibility Requirements</h3>
-<div class="tw" tabindex="0"><table>
-<thead>
-<tr>
-<th align="center">ReqID</th>
-<th align="center">Domain/Feature</th>
-<th align="center">Description</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="center">ACCESSIBILITY-REQ-0000</td>
-<td align="center"><strong>Keyboard Accessibility</strong></td>
-<td align="center">All functionality must be operable through a keyboard interface.</td>
-</tr>
-<tr>
-<td align="center">ACCESSIBILITY-REQ-0002</td>
-<td align="center"><strong>Text Alternatives</strong></td>
-<td align="center">Provide text alternatives for any non-text content.</td>
-</tr>
-<tr>
-<td align="center">ACCESSIBILITY-REQ-0003</td>
-<td align="center"><strong>Time-based Media</strong></td>
-<td align="center">Provide alternatives for time-based media, such as captions for videos.</td>
-</tr>
-<tr>
-<td align="center">ACCESSIBILITY-REQ-0004</td>
-<td align="center"><strong>Contrast</strong></td>
-<td align="center">The user interface must provide sufficient contrast between text and background.</td>
-</tr>
-<tr>
-<td align="center">ACCESSIBILITY-REQ-0005</td>
-<td align="center"><strong>Form Labels</strong></td>
-<td align="center">All form fields must include clear labels and instructions.</td>
-</tr>
-<tr>
-<td align="center">ACCESSIBILITY-REQ-0006</td>
-<td align="center"><strong>Screen Reader Support</strong></td>
-<td align="center">Important content and controls must be understandable with assistive technologies.</td>
-</tr>
-</tbody></table></div>
-<h2 id="quality-assurance">Quality Assurance</h2>
-<p>Quality assurance is supported through automated testing, selected manual test cases, code reviews, and sprint-level validation.
-Relevant acceptance criteria are verified before release.</p>
-<h2 id="standards-and-sources">Standards and sources</h2>
-<ol>
-<li><strong>General Data Protection Regulation (GDPR)</strong>: This regulation protects privacy and gives individuals control over their personal data.</li>
-<li><strong>ePrivacy Directive</strong>: This directive complements the GDPR and provides rules on confidentiality of communications and tracking technologies such as cookies.</li>
-<li><strong>Directive on the legal protection of computer programs (&#39;Software Directive&#39;)</strong>: This directive protects computer programs by means of copyright.</li>
-<li><strong>Directive on the enforcement of intellectual property right (&#39;IPRED&#39;)</strong>: This directive enforces intellectual property rights.</li>
-<li><strong>Directive on the legal protection of databases (&#39;Database Directive&#39;)</strong>: This directive protects databases.</li>
-<li><strong>EU Cybersecurity Act</strong>: This act ensures safer hardware and software.</li>
-<li><strong>Digital contract rules</strong>: These rules make it easier for consumers and businesses to buy and sell digital content, digital services, goods, and &#39;smart goods&#39; in the EU.</li>
-</ol>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#060a13" />
+    <title>Requirements · ECSP1 project documentation</title>
+    <meta
+      name="description"
+      content="ECSP1: project documentation for a planned e-commerce platform. Course simulation at JAMK by Kari Jänkälä."
+    />
+    <link rel="stylesheet" href="docs.css" />
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header>
+      <div>
+        <a class="name" href="index.html">ECSP1 <span>project documentation</span></a
+        ><a href="../../">Kari Jänkälä · Portfolio</a>
+      </div>
+    </header>
+    <div class="layout">
+      <aside>
+        <nav aria-label="Documents">
+          <ul>
+            <li><a href="index.html">Overview</a></li>
+            <li><a href="project-plan.html">Project plan</a></li>
+            <li>
+              <a href="requirements.html" aria-current="page">Requirements</a>
+              <ul class="toc">
+                <li><a href="#introduction">Introduction</a></li>
+                <li><a href="#primary-stakeholders">Primary stakeholders</a></li>
+                <li>
+                  <a href="#short-description-of-service-solution">Short description of service/solution</a>
+                </li>
+                <li><a href="#business-requirements-needs">Business Requirements / Needs</a></li>
+                <li><a href="#service-stakeholder-profiles">Service Stakeholder Profiles</a></li>
+                <li><a href="#service-stakeholder-map">Service Stakeholder Map</a></li>
+                <li>
+                  <a href="#end-user-stories-as-background-information"
+                    >End User / stories as background information</a
+                  >
+                </li>
+                <li>
+                  <a href="#customer-end-user-requirements-needs">Customer / End User Requirements/Needs</a>
+                </li>
+                <li><a href="#selected-customers-journey-paths">Selected Customer&#39;s Journey Paths</a></li>
+                <li><a href="#selected-use-cases">Selected use cases</a></li>
+                <li><a href="#mockup-customer-feedback-fea048">Mockup: customer feedback (FEA048)</a></li>
+                <li><a href="#system-requirements">System Requirements</a></li>
+                <li>
+                  <a href="#functional-requirements-in-general-level"
+                    >Functional Requirements (In General level)</a
+                  >
+                </li>
+                <li>
+                  <a href="#non-functional-system-requirements-in-general"
+                    >Non-Functional System Requirements (In General)</a
+                  >
+                </li>
+                <li><a href="#quality-assurance">Quality Assurance</a></li>
+                <li><a href="#standards-and-sources">Standards and sources</a></li>
+              </ul>
+            </li>
+            <li><a href="risk-list.html">Risk list</a></li>
+            <li><a href="feature-customer-feedback.html">Feature: customer feedback</a></li>
+          </ul>
+        </nav>
+      </aside>
+      <main id="content">
+        <h1 id="requirement-specification">Requirement specification</h1>
+        <div class="tw" tabindex="0">
+          <table class="kv">
+            <tbody>
+              <tr>
+                <td align="center">Document</td>
+                <td align="center">Requirement Specification</td>
+              </tr>
+              <tr>
+                <td align="center">Specification name:</td>
+                <td align="center">Requirement Specification ECSP1 eCommerce Platform</td>
+              </tr>
+              <tr>
+                <td align="center">Author</td>
+                <td align="center">Kari Jänkälä</td>
+              </tr>
+              <tr>
+                <td align="center">Version:</td>
+                <td align="center">1.0</td>
+              </tr>
+              <tr>
+                <td align="center">Date:</td>
+                <td align="center">23.3.2026</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <h2 id="introduction">Introduction</h2>
+        <p>
+          ECSP1 (eCommerce Server Platform V1.0) is a dynamic eCommerce platform built to provide
+          <a target="_blank" rel="noopener" href="https://prestashop.com">PrestaShop</a> as a service. It is
+          designed to provide businesses with a seamless online selling experience. The platform offers
+          customizable storefronts, secure transactions, and efficient order management. The project aims to
+          develop a functional and user-friendly eCommerce platform system that supports businesses in scaling
+          their online operations effectively. The development team works together to ensure the robustness
+          and security of the platform.
+        </p>
+        <h2 id="primary-stakeholders">Primary stakeholders</h2>
+        <p>
+          The primary stakeholders for ECSP1 are online businesses and retailers (Business owners) looking for
+          a secure, scalable, and easy-to-use eCommerce platform. This solution caters to businesses that
+          require customizable storefronts, reliable order processing, and secure transaction management.
+        </p>
+        <h2 id="short-description-of-service-solution">Short description of service/solution</h2>
+        <p>
+          ECSP1 is a <strong>robust and scalable</strong> eCommerce platform built on
+          <strong>PrestaShop</strong> to empower businesses in the digital marketplace. The solution offers:
+        </p>
+        <ul>
+          <li>
+            <strong>Customizable Storefronts</strong> – Businesses can personalize their online presence.
+          </li>
+          <li>
+            <strong>Secure Transactions</strong> – Integrated security measures protect user data and
+            payments.
+          </li>
+          <li>
+            <strong>Efficient Order Management</strong> – Streamlined processing for a smooth shopping
+            experience.
+          </li>
+          <li><strong>Scalability</strong> – Designed to support growing businesses with expanding needs.</li>
+        </ul>
+        <h3 id="target-users">Target Users</h3>
+        <ul>
+          <li>End Users who would like to use eCommerce services to buy products</li>
+          <li>Business Owners who would like to sell products in internet by using feasible solution</li>
+          <li>Small to medium-sized businesses seeking an online sales solution.</li>
+          <li>Entrepreneurs launching new eCommerce ventures.</li>
+          <li>Enterprises requiring a scalable platform for high-volume transactions.</li>
+        </ul>
+        <h3 id="general-stakeholders">General Stakeholders</h3>
+        <ul>
+          <li><strong>Investor</strong></li>
+          <li><strong>Business Owners</strong></li>
+          <li><strong>Customers purchasing from the platform -&gt; End Users</strong></li>
+          <li><strong>Platform Development Team</strong> (responsible for updates and security)</li>
+          <li>
+            <strong>Integration Service Providers</strong> ensuring smooth transactions and external support
+            services for platform
+          </li>
+        </ul>
+        <h2 id="business-requirements-needs">Business Requirements / Needs</h2>
+        <p>The platform must meet several business requirements to ensure success:</p>
+        <div class="tw" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th align="center"><strong>ReqID</strong></th>
+                <th align="center"><strong>Description</strong></th>
+                <th align="center"><strong>Rationale</strong></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td align="center">BUSINESS-REQ-01</td>
+                <td align="center">
+                  Implement user-friendly interface. Design a intuitive and seamless registration and login
+                  process that minimizes friction for users
+                </td>
+                <td align="center">
+                  A user-friendly interface enhances the overall user experience, making it easier for users
+                  to interact with the system. An intuitive registration and login process reduces barriers to
+                  entry, encouraging more users to sign up and use the platform.
+                </td>
+              </tr>
+              <tr>
+                <td align="center">BUSINESS-REQ-10</td>
+                <td align="center">
+                  Minimize the risk of data breaches and unauthorized access to sensitive information
+                </td>
+                <td align="center">
+                  Protecting sensitive information is crucial for maintaining user trust and complying with
+                  data protection regulations. Minimizing the risk of data breaches helps prevent financial
+                  losses, legal issues, and damage to the company&#39;s reputation.
+                </td>
+              </tr>
+              <tr>
+                <td align="center">BUSINESS-REQ-11</td>
+                <td align="center">Maintain a secure and reliable operating environment for all users</td>
+                <td align="center">
+                  A secure and reliable operating environment ensures that users can access the system without
+                  interruptions or security concerns. This stability is essential for user satisfaction and
+                  retention.
+                </td>
+              </tr>
+              <tr>
+                <td align="center">BUSINESS-REQ-12</td>
+                <td align="center">Improve user trust and confidence in the system&#39;s security</td>
+                <td align="center">
+                  Building user trust and confidence in the system&#39;s security measures encourages users to
+                  engage more with the platform and share sensitive information, knowing it is protected.
+                </td>
+              </tr>
+              <tr>
+                <td align="center">BUSINESS-REQ-31</td>
+                <td align="center">
+                  Ensure the reliability and availability of customer PrestaShop instances with minimal
+                  downtime
+                </td>
+                <td align="center">
+                  High reliability and availability of PrestaShop instances are critical for business
+                  continuity and customer satisfaction. Minimizing downtime ensures that customers can
+                  consistently access their online stores, leading to better sales and user experience.
+                </td>
+              </tr>
+              <tr>
+                <td align="center">BUSINESS-REQ-33</td>
+                <td align="center">
+                  Enable seamless integration of PrestaShop instances with other business applications and
+                  services
+                </td>
+                <td align="center">
+                  Seamless integration with other business applications and services enhances the
+                  functionality and efficiency of PrestaShop instances. It allows businesses to streamline
+                  operations, improve data flow, and provide a more comprehensive service to their customers.
+                </td>
+              </tr>
+              <tr>
+                <td align="center">BUSINESS-REQ-61</td>
+                <td align="center">
+                  Ensure comprehensive testing of all user interfaces (frontend and backend)
+                </td>
+                <td align="center">
+                  Comprehensive testing of user interfaces helps identify and fix issues before they affect
+                  users. This ensures a smooth and error-free experience, which is crucial for user
+                  satisfaction and system reliability.
+                </td>
+              </tr>
+              <tr>
+                <td align="center">BUSINESS-REQ-63</td>
+                <td align="center">
+                  Integrate testing into the continuous integration/continuous delivery (CI/CD) pipeline
+                </td>
+                <td align="center">
+                  Integrating testing into the CI/CD pipeline allows for automated and continuous testing of
+                  the system. This helps catch issues early in the development process, reducing the time and
+                  cost of fixing bugs and ensuring a higher quality product.
+                </td>
+              </tr>
+              <tr>
+                <td align="center">BUSINESS-REQ-64</td>
+                <td align="center">
+                  Generate clear and concise test reports with detailed results and metrics
+                </td>
+                <td align="center">
+                  Clear and concise test reports provide valuable insights into the system&#39;s performance
+                  and quality. Detailed results and metrics help stakeholders make informed decisions and
+                  prioritize improvements.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <h2 id="service-stakeholder-profiles">Service Stakeholder Profiles</h2>
+        <div class="tw" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th align="center"><strong>ID</strong></th>
+                <th align="center">Stakeholder/Profile</th>
+                <th align="center">Description</th>
+                <th align="center">Motivation/Rationale</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td align="center">PROF1</td>
+                <td align="center">Business Owner</td>
+                <td align="center">
+                  A merchant or company representative who wants to use the platform to sell products online
+                </td>
+                <td align="center">Business growth and revenue</td>
+              </tr>
+              <tr>
+                <td align="center">PROF2</td>
+                <td align="center">End User / Customer</td>
+                <td align="center">A person who buys products from an online store built on the platform</td>
+                <td align="center">Easy and secure shopping experience</td>
+              </tr>
+              <tr>
+                <td align="center">PROF3</td>
+                <td align="center">Administrator</td>
+                <td align="center">
+                  Person responsible for system administration, configuration, and operational support
+                </td>
+                <td align="center">Reliable service operation</td>
+              </tr>
+              <tr>
+                <td align="center">PROF4</td>
+                <td align="center">Product Owner</td>
+                <td align="center">
+                  Person responsible for defining priorities and aligning business needs with development
+                </td>
+                <td align="center">Business value and feature prioritization</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <h2 id="service-stakeholder-map">Service Stakeholder Map</h2>
+        <p>The diagram shows the stakeholders who use the service or benefit from it.</p>
+        <div class="dg" tabindex="0">
+          <svg
+            aria-label="Six stakeholder groups around the ECSP1 service"
+            xmlns="http://www.w3.org/2000/svg"
+            id="d4"
+            class="mermaid mermaid-flowchart"
+            viewBox="0 0 561 565"
+            width="100%"
+            role="img"
+            aria-roledescription="flowchart"
+            data-mermaid-version="13.0.0"
+            style="
+              min-width: 561px;
+              max-width: 561px;
+              --_ff: var(--mermaid-fontFamily, Arial, sans-serif);
+              --_fs: var(--mermaid-fontSize, 16px);
+              --_mb: var(--mermaid-mainBkg, var(--_p));
+              --_p: var(--mermaid-primaryColor, #12283d);
+              --_nb: var(--mermaid-nodeBorder, var(--_pb));
+              --_pb: var(--mermaid-primaryBorderColor, #50e7ff);
+              --_nt: var(
+                --mermaid-nodeTextColor,
+                color(
+                  from
+                    color(
+                      from var(--_mb) srgb-linear
+                        clamp(0, ((0.2126 * r + 0.7152 * g + 0.0722 * b) - 0.175001) * 1e9, 1) 0 0 / 1
+                    )
+                    srgb calc(0.905882 + -0.866667 * r) calc(0.933333 + -0.858824 * r)
+                    calc(0.956863 + -0.823529 * r)
+                )
+              );
+              --_sw: var(--mermaid-strokeWidth, 1px);
+              --_l: var(--mermaid-lineColor, #7fa3bd);
+              --_ah: var(--mermaid-arrowheadColor, var(--_l));
+              --_feb: var(--mermaid-flowchartEdgeLabelBackground, var(--_el));
+              --_el: var(--mermaid-edgeLabelBackground, #0a1322);
+              --_fel: var(
+                --mermaid-flowchartEdgeLabelColor,
+                color(
+                  from
+                    color(
+                      from var(--_feb) srgb-linear
+                        clamp(0, ((0.2126 * r + 0.7152 * g + 0.0722 * b) - 0.149266) * 1e9, 1)
+                        clamp(0, ((0.2126 * r + 0.7152 * g + 0.0722 * b) - 0.175) * 1e9, 1) 0 / 1
+                    )
+                    srgb calc(0.905882 + 0.094118 * r + -1 * g) calc(0.933333 + 0.066667 * r + -1 * g)
+                    calc(0.956863 + 0.043137 * r + -1 * g)
+                )
+              );
+            "
+            font-family="var(--_ff)"
+            font-size="var(--_fs)"
+          >
+            <g
+              class="edgePaths"
+              fill="none"
+              stroke="var(--_l)"
+              stroke-width="var(--_sw)"
+              stroke-linecap="round"
+            >
+              <g
+                class="edge flowchart-link edge-thickness-normal edge-pattern-solid"
+                data-id="L_BO_E_0"
+                data-ast="e:BO&gt;E"
+              >
+                <path
+                  d="M188,31.5L399.03,31.5A5,5 0 0,1 404.03,36.5L404.03,231.82A5,5 0 0,0 409.03,236.82L434.42,236.82"
+                  fill="none"
+                />
+                <path
+                  class="marker"
+                  d="M441.42,236.82L433.42,240.82L433.42,232.82Z"
+                  fill="var(--_ah)"
+                  stroke="none"
+                />
+              </g>
+              <g
+                class="edge flowchart-link edge-thickness-normal edge-pattern-solid"
+                data-id="L_EU_E_0"
+                data-ast="e:EU&gt;E"
+              >
+                <path
+                  d="M188,128.5L389.03,128.5A5,5 0 0,1 394.03,133.5L394.03,246.69A5,5 0 0,0 399.03,251.69L426.19,251.69"
+                  fill="none"
+                />
+                <path
+                  class="marker"
+                  d="M433.19,251.69L425.19,255.69L425.19,247.69Z"
+                  fill="var(--_ah)"
+                  stroke="none"
+                />
+              </g>
+              <g
+                class="edge flowchart-link edge-thickness-normal edge-pattern-solid"
+                data-id="L_AD_E_0"
+                data-ast="e:AD&gt;E"
+              >
+                <path
+                  d="M188,225.5L379.03,225.5A5,5 0 0,1 384.03,230.5L384.03,261.56A5,5 0 0,0 389.03,266.56L422.48,266.56"
+                  fill="none"
+                />
+                <path
+                  class="marker"
+                  d="M429.48,266.56L421.48,270.56L421.48,262.56Z"
+                  fill="var(--_ah)"
+                  stroke="none"
+                />
+              </g>
+              <g
+                class="edge flowchart-link edge-thickness-normal edge-pattern-solid"
+                data-id="L_PO_E_0"
+                data-ast="e:PO&gt;E"
+              >
+                <path
+                  d="M188,322.5L379.03,322.5A5,5 0 0,0 384.03,317.5L384.03,286.44A5,5 0 0,1 389.03,281.44L422.48,281.44"
+                  fill="none"
+                />
+                <path
+                  class="marker"
+                  d="M429.48,281.44L421.48,285.44L421.48,277.44Z"
+                  fill="var(--_ah)"
+                  stroke="none"
+                />
+              </g>
+              <g
+                class="edge flowchart-link edge-thickness-normal edge-pattern-solid"
+                data-id="L_PP_E_0"
+                data-ast="e:PP&gt;E"
+              >
+                <path
+                  d="M188,428L389.03,428A5,5 0 0,0 394.03,423L394.03,301.31A5,5 0 0,1 399.03,296.31L426.19,296.31"
+                  fill="none"
+                />
+                <path
+                  class="marker"
+                  d="M433.19,296.31L425.19,300.31L425.19,292.31Z"
+                  fill="var(--_ah)"
+                  stroke="none"
+                />
+              </g>
+              <g
+                class="edge flowchart-link edge-thickness-normal edge-pattern-solid"
+                data-id="L_HP_E_0"
+                data-ast="e:HP&gt;E"
+              >
+                <path
+                  d="M188,533.5L399.03,533.5A5,5 0 0,0 404.03,528.5L404.03,316.18A5,5 0 0,1 409.03,311.18L434.42,311.18"
+                  fill="none"
+                />
+                <path
+                  class="marker"
+                  d="M441.42,311.18L433.42,315.18L433.42,307.18Z"
+                  fill="var(--_ah)"
+                  stroke="none"
+                />
+              </g>
+            </g>
+            <g class="edgeLabels">
+              <g class="edgeLabel" data-id="L_BO_E_0">
+                <rect
+                  x="228.63"
+                  y="19"
+                  width="118.28"
+                  height="25"
+                  rx="6"
+                  fill="var(--_feb)"
+                  stroke="var(--_l)"
+                  stroke-width="1"
+                />
+                <text fill="var(--_fel)" x="287.77" y="37" text-anchor="middle">operates store</text>
+              </g>
+              <g class="edgeLabel" data-id="L_EU_E_0">
+                <rect
+                  x="229.96"
+                  y="116"
+                  width="115.61"
+                  height="25"
+                  rx="6"
+                  fill="var(--_feb)"
+                  stroke="var(--_l)"
+                  stroke-width="1"
+                />
+                <text fill="var(--_fel)" x="287.77" y="134" text-anchor="middle">buys products</text>
+              </g>
+              <g class="edgeLabel" data-id="L_AD_E_0">
+                <rect
+                  x="219.3"
+                  y="213"
+                  width="136.94"
+                  height="25"
+                  rx="6"
+                  fill="var(--_feb)"
+                  stroke="var(--_l)"
+                  stroke-width="1"
+                />
+                <text fill="var(--_fel)" x="287.77" y="231" text-anchor="middle">manages system</text>
+              </g>
+              <g class="edgeLabel" data-id="L_PO_E_0">
+                <rect
+                  x="221.52"
+                  y="310"
+                  width="132.5"
+                  height="25"
+                  rx="6"
+                  fill="var(--_feb)"
+                  stroke="var(--_l)"
+                  stroke-width="1"
+                />
+                <text fill="var(--_fel)" x="287.77" y="328" text-anchor="middle">defines priorities</text>
+              </g>
+              <g class="edgeLabel" data-id="L_PP_E_0">
+                <rect
+                  x="209.5"
+                  y="415.5"
+                  width="156.53"
+                  height="25"
+                  rx="6"
+                  fill="var(--_feb)"
+                  stroke="var(--_l)"
+                  stroke-width="1"
+                />
+                <text fill="var(--_fel)" x="287.77" y="433.5" text-anchor="middle">payment integration</text>
+              </g>
+              <g class="edgeLabel" data-id="L_HP_E_0">
+                <rect
+                  x="222.41"
+                  y="521"
+                  width="130.72"
+                  height="25"
+                  rx="6"
+                  fill="var(--_feb)"
+                  stroke="var(--_l)"
+                  stroke-width="1"
+                />
+                <text fill="var(--_fel)" x="287.77" y="539" text-anchor="middle">hosting services</text>
+              </g>
+            </g>
+            <g class="nodes" fill="var(--_nt)">
+              <g class="node default" data-id="BO" data-ast="n:BO" transform="translate(98,31.5)">
+                <rect
+                  x="-90"
+                  y="-23.5"
+                  width="180"
+                  height="47"
+                  fill="var(--_mb)"
+                  stroke="var(--_nb)"
+                  stroke-width="var(--_sw)"
+                />
+                <text x="0" y="5.5" text-anchor="middle">Business owner</text>
+              </g>
+              <g class="node default" data-id="E" data-ast="n:E" transform="translate(491,274)">
+                <circle r="61.96" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)" />
+                <text x="0" y="5.5" text-anchor="middle">ECSP1 service</text>
+              </g>
+              <g class="node default" data-id="EU" data-ast="n:EU" transform="translate(98,128.5)">
+                <rect
+                  x="-90"
+                  y="-23.5"
+                  width="180"
+                  height="47"
+                  fill="var(--_mb)"
+                  stroke="var(--_nb)"
+                  stroke-width="var(--_sw)"
+                />
+                <text x="0" y="5.5" text-anchor="middle">End user</text>
+              </g>
+              <g class="node default" data-id="AD" data-ast="n:AD" transform="translate(98,225.5)">
+                <rect
+                  x="-90"
+                  y="-23.5"
+                  width="180"
+                  height="47"
+                  fill="var(--_mb)"
+                  stroke="var(--_nb)"
+                  stroke-width="var(--_sw)"
+                />
+                <text x="0" y="5.5" text-anchor="middle">Administrator</text>
+              </g>
+              <g class="node default" data-id="PO" data-ast="n:PO" transform="translate(98,322.5)">
+                <rect
+                  x="-90"
+                  y="-23.5"
+                  width="180"
+                  height="47"
+                  fill="var(--_mb)"
+                  stroke="var(--_nb)"
+                  stroke-width="var(--_sw)"
+                />
+                <text x="0" y="5.5" text-anchor="middle">Product owner</text>
+              </g>
+              <g class="node default" data-id="PP" data-ast="n:PP" transform="translate(98,428)">
+                <rect
+                  x="-90"
+                  y="-32"
+                  width="180"
+                  height="64"
+                  fill="var(--_mb)"
+                  stroke="var(--_nb)"
+                  stroke-width="var(--_sw)"
+                />
+                <text text-anchor="middle" xml:space="preserve">
+                  <tspan x="0" y="-3">Payment</tspan>
+                  <tspan x="0" y="14">provider</tspan>
+                </text>
+              </g>
+              <g class="node default" data-id="HP" data-ast="n:HP" transform="translate(98,533.5)">
+                <rect
+                  x="-90"
+                  y="-23.5"
+                  width="180"
+                  height="47"
+                  fill="var(--_mb)"
+                  stroke="var(--_nb)"
+                  stroke-width="var(--_sw)"
+                />
+                <text x="0" y="5.5" text-anchor="middle">Hosting provider</text>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <h2 id="end-user-stories-as-background-information">End User / stories as background information</h2>
+        <p>
+          Understanding potential users helps design the service effectively. Customer stories provide
+          insights into how users interact with the platform.
+        </p>
+        <p><strong>Platform customers</strong></p>
+        <ul>
+          <li>
+            <p>
+              Annukka Rosenleh (End User), a grandmother, wants to buy a Lego toy for her grandson. She logs
+              onto ECSP1, browses the toy category, and selects a product. She reads customer reviews, applies
+              a discount code, and completes the transaction using PayPal. She tracks the delivery status
+              through the platform and receives her package on time, ensuring a satisfying shopping
+              experience.
+            </p>
+          </li>
+          <li>
+            <p>
+              Rami Nieminen [Business Owner], a small business owner, is looking for a platform to sell his
+              handmade leather products. He signs up for ECSP1, customizes his storefront, and integrates
+              local payment options. Within weeks, his sales increase due to the platform’s SEO optimization
+              and secure checkout process.
+            </p>
+          </li>
+        </ul>
+        <h2 id="customer-end-user-requirements-needs">Customer / End User Requirements/Needs</h2>
+        <div class="tw" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th align="center">ReqID</th>
+                <th align="center">Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td align="center">CUSTOMER-REQ-0001</td>
+                <td align="center">As a End User, I want to use Gmail authentication for easy login.</td>
+              </tr>
+              <tr>
+                <td align="center">CUSTOMER-REQ-0002</td>
+                <td align="center">As a End User, I need to track my order status in real-time.</td>
+              </tr>
+              <tr>
+                <td align="center">CUSTOMER-REQ-0003</td>
+                <td align="center">
+                  As a Business Owner, I want an intuitive dashboard to track sales and inventory.
+                </td>
+              </tr>
+              <tr>
+                <td align="center">CUSTOMER-REQ-0004</td>
+                <td align="center">As a End User, I expect secure checkout with selected payment Gateway</td>
+              </tr>
+              <tr>
+                <td align="center">CUSTOMER-REQ-0005</td>
+                <td align="center">
+                  As an End User, I want the service to load quickly on both desktop and mobile devices.
+                </td>
+              </tr>
+              <tr>
+                <td align="center">CUSTOMER-REQ-0006</td>
+                <td align="center">As a Business Owner, I want to manage products and inventory easily.</td>
+              </tr>
+              <tr>
+                <td align="center">CUSTOMER-REQ-0007</td>
+                <td align="center">As an End User, I want clear order confirmation and delivery tracking.</td>
+              </tr>
+              <tr>
+                <td align="center">CUSTOMER-REQ-0008</td>
+                <td align="center">
+                  As a Business Owner, I want to collect customer feedback to improve the service.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <h2 id="selected-customers-journey-paths">Selected Customer&#39;s Journey Paths</h2>
+        <p>
+          The following diagram illustrates the typical journey of a end user on ECSP1, from browsing products
+          to tracking their order. Each step represents a key phase in the user experience, ensuring a smooth
+          and seamless purchasing process.
+        </p>
+        <div class="dg" tabindex="0">
+          <svg
+            aria-label="Customer journey from browsing to feedback"
+            xmlns="http://www.w3.org/2000/svg"
+            id="d5"
+            class="mermaid mermaid-state statediagram"
+            viewBox="0 0 195 825"
+            width="100%"
+            role="img"
+            aria-roledescription="stateDiagram"
+            data-mermaid-version="13.0.0"
+            style="
+              min-width: 195px;
+              max-width: 195px;
+              --_ff: var(--mermaid-fontFamily, Arial, sans-serif);
+              --_fs: var(--mermaid-fontSize, 16px);
+              --_sw: var(--mermaid-strokeWidth, 1px);
+              --_sbg: var(--mermaid-stateBkg, var(--_mb));
+              --_mb: var(--mermaid-mainBkg, var(--_p));
+              --_p: var(--mermaid-primaryColor, #12283d);
+              --_nb: var(--mermaid-nodeBorder, var(--_pb));
+              --_pb: var(--mermaid-primaryBorderColor, #50e7ff);
+              --_stx: var(--mermaid-stateLabelColor, #e7eef4);
+              --_trc: var(--mermaid-transitionColor, #7fa3bd);
+              --_l: var(--mermaid-lineColor, #7fa3bd);
+              --_ah: var(--mermaid-arrowheadColor, var(--_l));
+              --_seb: var(--mermaid-stateEdgeLabelBackground, var(--_el));
+              --_el: var(--mermaid-edgeLabelBackground, #0a1322);
+              --_tlc: var(--mermaid-transitionLabelColor, #e7eef4);
+            "
+            font-family="var(--_ff)"
+            font-size="var(--_fs)"
+          >
+            <g class="clusters" />
+            <g
+              class="edgePaths"
+              fill="none"
+              stroke="var(--_trc)"
+              stroke-width="var(--_sw)"
+              stroke-linecap="round"
+            >
+              <g
+                class="transition edge-thickness-normal edge-pattern-solid"
+                data-id="edge0"
+                data-ast="e:[*]start&gt;Browsing"
+              >
+                <path d="M97.38,22L97.38,65" />
+                <path class="marker" d="M97.38,72L93.38,64L101.38,64Z" fill="var(--_ah)" stroke="none" />
+              </g>
+              <g
+                class="transition edge-thickness-normal edge-pattern-solid"
+                data-id="edge1"
+                data-ast="e:Browsing&gt;AddingToCart"
+              >
+                <path d="M97.38,105L97.38,173" />
+                <path class="marker" d="M97.38,180L93.38,172L101.38,172Z" fill="var(--_ah)" stroke="none" />
+              </g>
+              <g
+                class="transition edge-thickness-normal edge-pattern-solid"
+                data-id="edge2"
+                data-ast="e:AddingToCart&gt;Checkout"
+              >
+                <path d="M97.38,213L97.38,281" />
+                <path class="marker" d="M97.38,288L93.38,280L101.38,280Z" fill="var(--_ah)" stroke="none" />
+              </g>
+              <g
+                class="transition edge-thickness-normal edge-pattern-solid"
+                data-id="edge3"
+                data-ast="e:Checkout&gt;PaymentProcessing"
+              >
+                <path d="M97.38,321L97.38,389" />
+                <path class="marker" d="M97.38,396L93.38,388L101.38,388Z" fill="var(--_ah)" stroke="none" />
+              </g>
+              <g
+                class="transition edge-thickness-normal edge-pattern-solid"
+                data-id="edge4"
+                data-ast="e:PaymentProcessing&gt;OrderConfirmation"
+              >
+                <path d="M97.38,429L97.38,497" />
+                <path class="marker" d="M97.38,504L93.38,496L101.38,496Z" fill="var(--_ah)" stroke="none" />
+              </g>
+              <g
+                class="transition edge-thickness-normal edge-pattern-solid"
+                data-id="edge5"
+                data-ast="e:OrderConfirmation&gt;Tracking"
+              >
+                <path d="M97.38,537L97.38,605" />
+                <path class="marker" d="M97.38,612L93.38,604L101.38,604Z" fill="var(--_ah)" stroke="none" />
+              </g>
+              <g
+                class="transition edge-thickness-normal edge-pattern-solid"
+                data-id="edge6"
+                data-ast="e:Tracking&gt;Feedback"
+              >
+                <path d="M97.38,645L97.38,713" />
+                <path class="marker" d="M97.38,720L93.38,712L101.38,712Z" fill="var(--_ah)" stroke="none" />
+              </g>
+              <g
+                class="transition edge-thickness-normal edge-pattern-solid"
+                data-id="edge7"
+                data-ast="e:Feedback&gt;[*]end"
+              >
+                <path d="M97.38,753L97.38,796" />
+                <path class="marker" d="M97.38,803L93.38,795L101.38,795Z" fill="var(--_ah)" stroke="none" />
+              </g>
+            </g>
+            <g class="edgeLabels">
+              <g class="edgeLabel" data-id="edge1">
+                <rect
+                  x="41.8"
+                  y="126.5"
+                  width="111.14"
+                  height="25"
+                  rx="6"
+                  fill="var(--_seb)"
+                  stroke="var(--_trc)"
+                  stroke-width="1"
+                />
+                <text fill="var(--_tlc)" x="97.38" y="144.5" text-anchor="middle">Selects items</text>
+              </g>
+              <g class="edgeLabel" data-id="edge2">
+                <rect
+                  x="13.78"
+                  y="234.5"
+                  width="167.2"
+                  height="25"
+                  rx="6"
+                  fill="var(--_seb)"
+                  stroke="var(--_trc)"
+                  stroke-width="1"
+                />
+                <text fill="var(--_tlc)" x="97.38" y="252.5" text-anchor="middle">Proceeds to payment</text>
+              </g>
+              <g class="edgeLabel" data-id="edge3">
+                <rect
+                  x="8"
+                  y="342.5"
+                  width="178.75"
+                  height="25"
+                  rx="6"
+                  fill="var(--_seb)"
+                  stroke="var(--_trc)"
+                  stroke-width="1"
+                />
+                <text fill="var(--_tlc)" x="97.38" y="360.5" text-anchor="middle">
+                  Enters payment details
+                </text>
+              </g>
+              <g class="edgeLabel" data-id="edge4">
+                <rect
+                  x="29.36"
+                  y="450.5"
+                  width="136.04"
+                  height="25"
+                  rx="6"
+                  fill="var(--_seb)"
+                  stroke="var(--_trc)"
+                  stroke-width="1"
+                />
+                <text fill="var(--_tlc)" x="97.38" y="468.5" text-anchor="middle">Order successful</text>
+              </g>
+              <g class="edgeLabel" data-id="edge5">
+                <rect
+                  x="32.47"
+                  y="558.5"
+                  width="129.81"
+                  height="25"
+                  rx="6"
+                  fill="var(--_seb)"
+                  stroke="var(--_trc)"
+                  stroke-width="1"
+                />
+                <text fill="var(--_tlc)" x="97.38" y="576.5" text-anchor="middle">Follows delivery</text>
+              </g>
+              <g class="edgeLabel" data-id="edge6">
+                <rect
+                  x="34.23"
+                  y="666.5"
+                  width="126.28"
+                  height="25"
+                  rx="6"
+                  fill="var(--_seb)"
+                  stroke="var(--_trc)"
+                  stroke-width="1"
+                />
+                <text fill="var(--_tlc)" x="97.38" y="684.5" text-anchor="middle">Gives feedback</text>
+              </g>
+            </g>
+            <g class="nodes" fill="var(--_stx)">
+              <g
+                class="node default"
+                data-id="root_start"
+                data-ast="n:[*]start"
+                transform="translate(97.38,15)"
+              >
+                <circle class="state-start" cx="0" cy="0" r="7" fill="var(--_l)" stroke="var(--_l)" />
+              </g>
+              <g
+                class="node statediagram-state"
+                data-id="Browsing"
+                data-ast="n:Browsing"
+                transform="translate(97.38,88.5)"
+              >
+                <rect
+                  x="-68"
+                  y="-16.5"
+                  width="136"
+                  height="33"
+                  rx="5"
+                  fill="var(--_sbg)"
+                  stroke="var(--_nb)"
+                  stroke-width="var(--_sw)"
+                />
+                <text x="0" y="5.5" text-anchor="middle">Browsing</text>
+              </g>
+              <g
+                class="node statediagram-state"
+                data-id="AddingToCart"
+                data-ast="n:AddingToCart"
+                transform="translate(97.38,196.5)"
+              >
+                <rect
+                  x="-68"
+                  y="-16.5"
+                  width="136"
+                  height="33"
+                  rx="5"
+                  fill="var(--_sbg)"
+                  stroke="var(--_nb)"
+                  stroke-width="var(--_sw)"
+                />
+                <text x="0" y="5.5" text-anchor="middle">AddingToCart</text>
+              </g>
+              <g
+                class="node statediagram-state"
+                data-id="Checkout"
+                data-ast="n:Checkout"
+                transform="translate(97.38,304.5)"
+              >
+                <rect
+                  x="-68"
+                  y="-16.5"
+                  width="136"
+                  height="33"
+                  rx="5"
+                  fill="var(--_sbg)"
+                  stroke="var(--_nb)"
+                  stroke-width="var(--_sw)"
+                />
+                <text x="0" y="5.5" text-anchor="middle">Checkout</text>
+              </g>
+              <g
+                class="node statediagram-state"
+                data-id="PaymentProcessing"
+                data-ast="n:PaymentProcessing"
+                transform="translate(97.38,412.5)"
+              >
+                <rect
+                  x="-79.14"
+                  y="-16.5"
+                  width="158.29"
+                  height="33"
+                  rx="5"
+                  fill="var(--_sbg)"
+                  stroke="var(--_nb)"
+                  stroke-width="var(--_sw)"
+                />
+                <text x="0" y="5.5" text-anchor="middle">PaymentProcessing</text>
+              </g>
+              <g
+                class="node statediagram-state"
+                data-id="OrderConfirmation"
+                data-ast="n:OrderConfirmation"
+                transform="translate(97.38,520.5)"
+              >
+                <rect
+                  x="-73.8"
+                  y="-16.5"
+                  width="147.6"
+                  height="33"
+                  rx="5"
+                  fill="var(--_sbg)"
+                  stroke="var(--_nb)"
+                  stroke-width="var(--_sw)"
+                />
+                <text x="0" y="5.5" text-anchor="middle">OrderConfirmation</text>
+              </g>
+              <g
+                class="node statediagram-state"
+                data-id="Tracking"
+                data-ast="n:Tracking"
+                transform="translate(97.38,628.5)"
+              >
+                <rect
+                  x="-68"
+                  y="-16.5"
+                  width="136"
+                  height="33"
+                  rx="5"
+                  fill="var(--_sbg)"
+                  stroke="var(--_nb)"
+                  stroke-width="var(--_sw)"
+                />
+                <text x="0" y="5.5" text-anchor="middle">Tracking</text>
+              </g>
+              <g
+                class="node statediagram-state"
+                data-id="Feedback"
+                data-ast="n:Feedback"
+                transform="translate(97.38,736.5)"
+              >
+                <rect
+                  x="-68"
+                  y="-16.5"
+                  width="136"
+                  height="33"
+                  rx="5"
+                  fill="var(--_sbg)"
+                  stroke="var(--_nb)"
+                  stroke-width="var(--_sw)"
+                />
+                <text x="0" y="5.5" text-anchor="middle">Feedback</text>
+              </g>
+              <g class="node default" data-id="root_end" data-ast="n:[*]end" transform="translate(97.38,810)">
+                <circle
+                  class="state-end"
+                  cx="0"
+                  cy="0"
+                  r="7"
+                  fill="var(--_sbg)"
+                  stroke="var(--_l)"
+                  stroke-width="2"
+                />
+                <circle
+                  class="end-state-inner"
+                  cx="0"
+                  cy="0"
+                  r="2.5"
+                  fill="var(--_nb)"
+                  stroke="var(--_nb)"
+                  stroke-width="2"
+                />
+              </g>
+            </g>
+          </svg>
+        </div>
+        <h2 id="selected-use-cases">Selected use cases</h2>
+        <div class="tw" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>End user</th>
+                <th>Admin user</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>UC1 Log in to the platform</td>
+                <td>UC11 Process order</td>
+              </tr>
+              <tr>
+                <td>UC2 Place order</td>
+                <td>UC12 Update order status</td>
+              </tr>
+              <tr>
+                <td>UC3 Register</td>
+                <td>UC13 Cancel order</td>
+              </tr>
+              <tr>
+                <td>UC4 View order status</td>
+                <td>UC14 Generate sales report</td>
+              </tr>
+              <tr>
+                <td>UC5 Select payment method</td>
+                <td>UC15 View analytics dashboard</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <h2 id="mockup-customer-feedback-fea048">Mockup: customer feedback (FEA048)</h2>
+        <p>The mockup for the customer feedback feature has been designed using Figma.</p>
+        <p>It represents the feedback modal that allows users to:</p>
+        <ul>
+          <li>Rate the service</li>
+          <li>Submit written feedback</li>
+          <li>Upload screenshots</li>
+          <li>Provide contact information</li>
+        </ul>
+        <p>
+          <img
+            loading="lazy"
+            src="images/feedback-mockup.png"
+            alt="Feedback form with a star rating, a text field, an optional screenshot and an optional email address"
+          />
+        </p>
+        <p>The feature is described in <a href="feature-customer-feedback.html">FEA048</a>.</p>
+        <h2 id="system-requirements">System Requirements</h2>
+        <div class="tw" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th align="center">RequirementsID</th>
+                <th align="center">Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td align="center">SYSTEM-HW-REQ-0002</td>
+                <td align="center">The main services must be at least duplicated N + 1</td>
+              </tr>
+              <tr>
+                <td align="center">SYSTEM-HW-REQ-0003</td>
+                <td align="center">Server memory capacity&gt; 16GB</td>
+              </tr>
+              <tr>
+                <td align="center">SYSTEM-HW-REQ-0004</td>
+                <td align="center">Intel / AMD x64 processor</td>
+              </tr>
+              <tr>
+                <td align="center">SYSTEM-HW-REQ-0005</td>
+                <td align="center">The service must support Docker-based deployment</td>
+              </tr>
+              <tr>
+                <td align="center">SYSTEM-HW-REQ-0006</td>
+                <td align="center">The database service must be compatible with MariaDB</td>
+              </tr>
+              <tr>
+                <td align="center">SYSTEM-HW-REQ-0007</td>
+                <td align="center">The system must support HTTPS in production</td>
+              </tr>
+              <tr>
+                <td align="center">SYSTEM-HW-REQ-0008</td>
+                <td align="center">The service must support automated backup and recovery procedures</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <h3 id="constraints-and-standards-that-affect-on-service-design">
+          Constraints and standards that affect on service design
+        </h3>
+        <div class="tw" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th align="center">ConstReqId</th>
+                <th align="center">Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td align="center">CONSTRAINT-REQ-S001</td>
+                <td align="center">
+                  The service and personal data processing must comply with GDPR requirements.
+                </td>
+              </tr>
+              <tr>
+                <td align="center">CONSTRAINT-REQ-S002</td>
+                <td align="center">The platform must support EU accessibility requirements.</td>
+              </tr>
+              <tr>
+                <td align="center">CONSTRAINT-REQ-S003</td>
+                <td align="center">
+                  The technical baseline must remain based on PrestaShop as required by the client.
+                </td>
+              </tr>
+              <tr>
+                <td align="center">CONSTRAINT-REQ-S004</td>
+                <td align="center">
+                  The service must be hosted within an environment that supports secure production operation.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <h3 id="main-features">Main features</h3>
+        <p>Priorities: P1 mandatory, P3 required, P5 nice to have.</p>
+        <div class="tw" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th align="center">Feature</th>
+                <th align="center">Priority</th>
+                <th align="center">Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td align="center">FEA002</td>
+                <td align="center">P1</td>
+                <td align="center">Secure payment process</td>
+              </tr>
+              <tr>
+                <td align="center">FEA003</td>
+                <td align="center">P3</td>
+                <td align="center">User registration and authentication</td>
+              </tr>
+              <tr>
+                <td align="center">FEA010</td>
+                <td align="center">P3</td>
+                <td align="center">Security notifications and monitoring</td>
+              </tr>
+              <tr>
+                <td align="center">FEA021</td>
+                <td align="center">P3</td>
+                <td align="center">Deployment and rollback support</td>
+              </tr>
+              <tr>
+                <td align="center">FEA031</td>
+                <td align="center">P1</td>
+                <td align="center">Easy online store setup</td>
+              </tr>
+              <tr>
+                <td align="center">FEA181</td>
+                <td align="center">P5</td>
+                <td align="center">Extended analytics and reporting</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <h2 id="functional-requirements-in-general-level">Functional Requirements (In General level)</h2>
+        <div class="tw" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th align="center">ReqID</th>
+                <th align="left">Description</th>
+                <th align="center">Feature/Domain</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td align="center">FUNC-REQ-C0001</td>
+                <td align="left">User is able to pay with VISA</td>
+                <td align="center">FEA004</td>
+              </tr>
+              <tr>
+                <td align="center">FUNC-REQ-C0002</td>
+                <td align="left">User is able to pay with Debit Card</td>
+                <td align="center">FEA004</td>
+              </tr>
+              <tr>
+                <td align="center">FUNC-REQ-C0003</td>
+                <td align="left">User is able to change paying method</td>
+                <td align="center">FEA004</td>
+              </tr>
+              <tr>
+                <td align="center">FUNC-REQ-C0004</td>
+                <td align="left">User is asked to accept payment minimum 2 times before acceptance</td>
+                <td align="center">FEA004</td>
+              </tr>
+              <tr>
+                <td align="center">FUNC-REQ-C0005</td>
+                <td align="left">User is able to reset password securely</td>
+                <td align="center">FEA003</td>
+              </tr>
+              <tr>
+                <td align="center">FUNC-REQ-C0006</td>
+                <td align="left">Business owner is able to manage products and inventory</td>
+                <td align="center">FEA031</td>
+              </tr>
+              <tr>
+                <td align="center">FUNC-REQ-C0007</td>
+                <td align="left">Customer is able to submit service feedback</td>
+                <td align="center"><a href="feature-customer-feedback.html">FEA048</a></td>
+              </tr>
+              <tr>
+                <td align="center">FUNC-REQ-C0008</td>
+                <td align="left">Administrator is able to review collected feedback</td>
+                <td align="center"><a href="feature-customer-feedback.html">FEA048</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <h2 id="non-functional-system-requirements-in-general">
+          Non-Functional System Requirements (In General)
+        </h2>
+        <div class="tw" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th align="center">ReqID</th>
+                <th align="center">Category/Domain/Feature</th>
+                <th align="center">Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td align="center">NON-FUNC-NR-0001</td>
+                <td align="center">Performance</td>
+                <td align="center">
+                  The system must support scaling up to higher loads (up to 100 000 users) as defined in
+                  business requirements.
+                </td>
+              </tr>
+              <tr>
+                <td align="center">NON-FUNC-NR-0002</td>
+                <td align="center">Accessibility</td>
+                <td align="center">
+                  The user interface must support accessibility principles and clear navigation.
+                </td>
+              </tr>
+              <tr>
+                <td align="center">NON-FUNC-NR-0003</td>
+                <td align="center">Security</td>
+                <td align="center">
+                  The service must use secure authentication and encrypted communication.
+                </td>
+              </tr>
+              <tr>
+                <td align="center">NON-FUNC-NR-0004</td>
+                <td align="center">Availability</td>
+                <td align="center">The service must support 24/7 operation with agreed SLA targets.</td>
+              </tr>
+              <tr>
+                <td align="center">NON-FUNC-NR-0005</td>
+                <td align="center">Maintainability</td>
+                <td align="center">
+                  The system must support container-based deployment and maintainable documentation.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <h3 id="performance-scalability-requirements">Performance / Scalability Requirements</h3>
+        <p>
+          Performance requirements in a software service context define how well the software system
+          accomplishes certain functions under specific conditions.
+        </p>
+        <div class="tw" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th align="center">ReqID</th>
+                <th align="center">Domain/Feature</th>
+                <th align="center">Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td align="center">PERF-REQ-0000</td>
+                <td align="center"><strong>Response Time</strong></td>
+                <td align="center">
+                  The service should respond to requests within a specified time frame under normal load
+                  conditions &lt; 2 s
+                </td>
+              </tr>
+              <tr>
+                <td align="center">PERF-REQ-0001</td>
+                <td align="center"><strong>Throughput</strong></td>
+                <td align="center">
+                  The gateway service should be able to handle a certain number of requests per second without
+                  degradation of performance
+                </td>
+              </tr>
+              <tr>
+                <td align="center">PERF-REQ-0002</td>
+                <td align="center"><strong>Scalability</strong></td>
+                <td align="center">
+                  The service should be able to scale up to handle increased load, either by adding more
+                  resources (vertical scaling) or by distributing the load across multiple instances
+                  (horizontal scaling)
+                </td>
+              </tr>
+              <tr>
+                <td align="center">PERF-REQ-0003</td>
+                <td align="center"><strong>Availability</strong></td>
+                <td align="center">
+                  The service should achieve at least 99% availability according to the agreed SLA target
+                </td>
+              </tr>
+              <tr>
+                <td align="center">PERF-REQ-0004</td>
+                <td align="center"><strong>Daily User Volume</strong></td>
+                <td align="center">
+                  The service should support approximately 10 000 daily users in normal business use.
+                </td>
+              </tr>
+              <tr>
+                <td align="center">PERF-REQ-0005</td>
+                <td align="center"><strong>Concurrent Usage</strong></td>
+                <td align="center">
+                  The platform should support at least 100 simultaneous users under normal conditions and be
+                  designed for future scaling.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <h3 id="security-requirements">Security Requirements</h3>
+        <div class="tw" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th align="left">ReqID</th>
+                <th align="center">Domain/Feature</th>
+                <th align="center">Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td align="left">SECURITY-REQ-0001</td>
+                <td align="center">Secure Communication</td>
+                <td align="center">
+                  All communication between users, services, and integrations must be encrypted.
+                </td>
+              </tr>
+              <tr>
+                <td align="left">SECURITY-REQ-0002</td>
+                <td align="center">Authentication</td>
+                <td align="center">Only authorized users may access restricted functions of the system.</td>
+              </tr>
+              <tr>
+                <td align="left">SECURITY-REQ-0003</td>
+                <td align="center">Data Integrity</td>
+                <td align="center">
+                  The system must protect order, payment, and user data from unauthorized modification.
+                </td>
+              </tr>
+              <tr>
+                <td align="left">SECURITY-REQ-0004</td>
+                <td align="center">Password Security</td>
+                <td align="center">Passwords must be stored using strong hashing mechanisms.</td>
+              </tr>
+              <tr>
+                <td align="left">SECURITY-REQ-0005</td>
+                <td align="center">Access Control</td>
+                <td align="center">Administrative actions must be restricted to authorized roles only.</td>
+              </tr>
+              <tr>
+                <td align="left">SECURITY-REQ-0006</td>
+                <td align="center">Vulnerability Management</td>
+                <td align="center">
+                  The service must support regular vulnerability scanning and mitigation tracking.
+                </td>
+              </tr>
+              <tr>
+                <td align="left">SECURITY-REQ-0007</td>
+                <td align="center">Logging</td>
+                <td align="center">
+                  Security-relevant events must be logged for monitoring and troubleshooting.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <h3 id="accessibility-requirements">Accessibility Requirements</h3>
+        <div class="tw" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th align="center">ReqID</th>
+                <th align="center">Domain/Feature</th>
+                <th align="center">Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td align="center">ACCESSIBILITY-REQ-0000</td>
+                <td align="center"><strong>Keyboard Accessibility</strong></td>
+                <td align="center">All functionality must be operable through a keyboard interface.</td>
+              </tr>
+              <tr>
+                <td align="center">ACCESSIBILITY-REQ-0002</td>
+                <td align="center"><strong>Text Alternatives</strong></td>
+                <td align="center">Provide text alternatives for any non-text content.</td>
+              </tr>
+              <tr>
+                <td align="center">ACCESSIBILITY-REQ-0003</td>
+                <td align="center"><strong>Time-based Media</strong></td>
+                <td align="center">
+                  Provide alternatives for time-based media, such as captions for videos.
+                </td>
+              </tr>
+              <tr>
+                <td align="center">ACCESSIBILITY-REQ-0004</td>
+                <td align="center"><strong>Contrast</strong></td>
+                <td align="center">
+                  The user interface must provide sufficient contrast between text and background.
+                </td>
+              </tr>
+              <tr>
+                <td align="center">ACCESSIBILITY-REQ-0005</td>
+                <td align="center"><strong>Form Labels</strong></td>
+                <td align="center">All form fields must include clear labels and instructions.</td>
+              </tr>
+              <tr>
+                <td align="center">ACCESSIBILITY-REQ-0006</td>
+                <td align="center"><strong>Screen Reader Support</strong></td>
+                <td align="center">
+                  Important content and controls must be understandable with assistive technologies.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <h2 id="quality-assurance">Quality Assurance</h2>
+        <p>
+          Quality assurance is supported through automated testing, selected manual test cases, code reviews,
+          and sprint-level validation. Relevant acceptance criteria are verified before release.
+        </p>
+        <h2 id="standards-and-sources">Standards and sources</h2>
+        <ol>
+          <li>
+            <strong>General Data Protection Regulation (GDPR)</strong>: This regulation protects privacy and
+            gives individuals control over their personal data.
+          </li>
+          <li>
+            <strong>ePrivacy Directive</strong>: This directive complements the GDPR and provides rules on
+            confidentiality of communications and tracking technologies such as cookies.
+          </li>
+          <li>
+            <strong
+              >Directive on the legal protection of computer programs (&#39;Software Directive&#39;)</strong
+            >: This directive protects computer programs by means of copyright.
+          </li>
+          <li>
+            <strong>Directive on the enforcement of intellectual property right (&#39;IPRED&#39;)</strong>:
+            This directive enforces intellectual property rights.
+          </li>
+          <li>
+            <strong>Directive on the legal protection of databases (&#39;Database Directive&#39;)</strong>:
+            This directive protects databases.
+          </li>
+          <li><strong>EU Cybersecurity Act</strong>: This act ensures safer hardware and software.</li>
+          <li>
+            <strong>Digital contract rules</strong>: These rules make it easier for consumers and businesses
+            to buy and sell digital content, digital services, goods, and &#39;smart goods&#39; in the EU.
+          </li>
+        </ol>
 
-<nav class="pn" aria-label="Previous and next document"><a href="project-plan.html"><small>Previous</small>Project plan</a><a href="risk-list.html"><small>Next</small>Risk list</a></nav></main></div>
-<footer>Course simulation, JAMK University of Applied Sciences, spring 2026. The company, the team and the client are fictional.</footer></body></html>
+        <nav class="pn" aria-label="Previous and next document">
+          <a href="project-plan.html"><small>Previous</small>Project plan</a
+          ><a href="risk-list.html"><small>Next</small>Risk list</a>
+        </nav>
+      </main>
+    </div>
+    <footer>
+      Course simulation, JAMK University of Applied Sciences, spring 2026. The company, the team and the
+      client are fictional.
+    </footer>
+  </body>
+</html>
