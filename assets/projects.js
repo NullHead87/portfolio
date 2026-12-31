@@ -73,7 +73,7 @@ const projects = [
       part: [
         "Vastasin WSUS- ja SRV01-palvelimista. Työaseman WS01 auditoin yhdessä ryhmäläisen kanssa.",
         "Käytin auditoinnissa Nessusta ja Nmapia ja tarkistin palvelinten havainnot PowerShellillä.",
-        "Kun Nessus ei enää ollut käytettävissä, kirjoitin skriptin, jolla ajoin WS01-työaseman keskeiset skannaukset yhdellä kertaa.",
+        "Kirjoitin WS01-työaseman auditointia varten PowerShell-skriptin. Se keräsi tiedot 26 osa-alueelta, muodosti ryhmäkäytäntöraportin ja pakkasi aineiston jatkoanalyysia varten.",
       ],
       results: [
         "WSUS: 11 löydöstä, SRV01: 14 löydöstä. Viisi niistä oli riskiltään korkeita.",
@@ -92,7 +92,7 @@ const projects = [
       part: [
         "I was responsible for the WSUS and SRV01 servers. I audited the workstation WS01 together with a teammate.",
         "I used Nessus and Nmap during the audit and verified the server findings with PowerShell.",
-        "When Nessus was no longer available, I wrote a script to run the main scans for the WS01 workstation in a single batch.",
+        "I wrote a PowerShell script for the WS01 workstation audit. It collected evidence across 26 areas, generated a Group Policy report and packaged the files for analysis.",
       ],
       results: [
         "WSUS: 11 findings, SRV01: 14 findings. Five of them were rated high.",
