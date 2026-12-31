@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#060a13">
+<title>Overview · ECSP1 project documentation</title><meta name="description" content="ECSP1: project documentation for a planned e-commerce platform. Course simulation at JAMK by Kari Jänkälä.">
+<link rel="stylesheet" href="docs.css"></head><body><a class="skip" href="#content">Skip to content</a>
+<header><div><a class="name" href="index.html">ECSP1 <span>project documentation</span></a><a href="../../">Kari Jänkälä · Portfolio</a></div></header>
+<div class="layout"><aside><nav aria-label="Documents"><ul><li><a href="index.html" aria-current="page">Overview</a><ul class="toc"><li><a href="#documents">Documents</a></li><li><a href="#scope">Scope</a></li><li><a href="#schedule-and-decision-points">Schedule and decision points</a></li><li><a href="#cost-estimate">Cost estimate</a></li><li><a href="#main-risks">Main risks</a></li></ul></li><li><a href="project-plan.html">Project plan</a></li><li><a href="requirements.html">Requirements</a></li><li><a href="risk-list.html">Risk list</a></li><li><a href="feature-customer-feedback.html">Feature: customer feedback</a></li></ul></nav></aside>
+<main id="content"><h1 id="ecsp1-project-plan-for-an-e-commerce-platform">ECSP1: project plan for an e-commerce platform</h1>
+<p><strong>Course:</strong> Project Management, JAMK, spring 2026 · <strong>Role:</strong> junior project manager in a course simulation · <strong>Result:</strong> full points</p>
+<p>ECSP1 is a planned PrestaShop-based online shop service that could be adapted for several companies. The company, the team
+and the client were fictional, and the platform itself was not built.</p>
+<h2 id="documents">Documents</h2>
+<div class="tw" tabindex="0"><table>
+<thead>
+<tr>
+<th>Document</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="project-plan.html">Project plan</a></td>
+<td>Goals, organisation, schedule, gates, budget by sprint, quality assurance</td>
+</tr>
+<tr>
+<td><a href="requirements.html">Requirements</a></td>
+<td>Stakeholders, business and customer needs, functional, performance, security and accessibility requirements</td>
+</tr>
+<tr>
+<td><a href="risk-list.html">Risk list</a></td>
+<td>12 risks with impact, probability and mitigation</td>
+</tr>
+<tr>
+<td><a href="feature-customer-feedback.html">Feature: customer feedback</a></td>
+<td>One feature in detail: process, user stories, mockup and test cases</td>
+</tr>
+</tbody></table></div>
+<p>The documents were written on the course&#39;s project template. For this edition the template&#39;s guidance text, empty template pages
+and internal links were removed, the names of the fictional team were replaced with their roles and the diagrams were redrawn.</p>
+<p>The rest of this page is a summary.</p>
+<h2 id="scope">Scope</h2>
+<p>PrestaShop and MariaDB in containers with Docker Compose, HTTPS, authentication and issue tracking. The plan covers the
+work from start-up to release, with security testing and acceptance testing before launch.</p>
+<h2 id="schedule-and-decision-points">Schedule and decision points</h2>
+<div class="dg" tabindex="0"><svg aria-label="Schedule of the sprints from April to September 2026" xmlns="http://www.w3.org/2000/svg" id="d1" class="mermaid mermaid-gantt" viewBox="0 0 900 356" width="100%" role="img" aria-roledescription="gantt" data-mermaid-version="13.0.0" style="min-width:620px;max-width:900px;--_gtb:var(--mermaid-taskBkgColor,#17597a);--_gto:var(--mermaid-taskBorderColor,#50e7ff);--_gtx:var(--mermaid-taskTextOutsideColor,#e7eef4);--_gtt:var(--mermaid-taskTextColor,#ffffff);--_gb0:var(--mermaid-sectionBkgColor,#0e1b2e);--_tc:var(--mermaid-titleColor,color(from color(from var(--_cb) srgb-linear clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.175001)*1e9,1) 0 0 / 1) srgb calc(0.905882 + -0.866667*r) calc(0.933333 + -0.858824*r) calc(0.956863 + -0.823529*r)));--_cb:var(--mermaid-clusterBkg,var(--_t));--_t:var(--mermaid-tertiaryColor,#0a1322);--_ggc:var(--mermaid-gridColor,#2b4c66);--_tx:var(--mermaid-textColor,#e7eef4);--_ff:var(--mermaid-fontFamily,Arial, sans-serif);--_fs:var(--mermaid-fontSize,16px)" font-family="var(--_ff)" font-size="var(--_fs)"><g class="grid"><g class="tick" opacity="0.8"><line x1="112" y1="306" x2="112" y2="35" stroke="var(--_ggc)"/><text x="112" y="319" fill="var(--_tx)" font-size="10" text-anchor="middle">01.05.</text></g><g class="tick" opacity="0.8"><line x1="270" y1="306" x2="270" y2="35" stroke="var(--_ggc)"/><text x="270" y="319" fill="var(--_tx)" font-size="10" text-anchor="middle">01.06.</text></g><g class="tick" opacity="0.8"><line x1="423" y1="306" x2="423" y2="35" stroke="var(--_ggc)"/><text x="423" y="319" fill="var(--_tx)" font-size="10" text-anchor="middle">01.07.</text></g><g class="tick" opacity="0.8"><line x1="580" y1="306" x2="580" y2="35" stroke="var(--_ggc)"/><text x="580" y="319" fill="var(--_tx)" font-size="10" text-anchor="middle">01.08.</text></g><g class="tick" opacity="0.8"><line x1="738" y1="306" x2="738" y2="35" stroke="var(--_ggc)"/><text x="738" y="319" fill="var(--_tx)" font-size="10" text-anchor="middle">01.09.</text></g></g><g><rect class="section section0" x="0" y="48" width="862.5" height="32" fill="var(--_gb0)" stroke="none" opacity="0.2"/><rect class="section section0" x="0" y="80" width="862.5" height="32" fill="var(--_gb0)" stroke="none" opacity="0.2"/><rect class="section section0" x="0" y="112" width="862.5" height="32" fill="var(--_gb0)" stroke="none" opacity="0.2"/><rect class="section section0" x="0" y="144" width="862.5" height="32" fill="var(--_gb0)" stroke="none" opacity="0.2"/><rect class="section section0" x="0" y="176" width="862.5" height="32" fill="var(--_gb0)" stroke="none" opacity="0.2"/><rect class="section section0" x="0" y="208" width="862.5" height="32" fill="var(--_gb0)" stroke="none" opacity="0.2"/><rect class="section section0" x="0" y="240" width="862.5" height="32" fill="var(--_gb0)" stroke="none" opacity="0.2"/><rect class="section section0" x="0" y="272" width="862.5" height="32" fill="var(--_gb0)" stroke="none" opacity="0.2"/></g><g><rect class="task task0" data-id="task1" data-ast="t:task1" x="20" y="50" width="92" height="24" rx="3" ry="3" fill="var(--_gtb)" stroke="var(--_gto)" stroke-width="2"/><rect class="task task0" data-id="task2" data-ast="t:task2" x="127" y="82" width="92" height="24" rx="3" ry="3" fill="var(--_gtb)" stroke="var(--_gto)" stroke-width="2"/><rect class="task task0" data-id="task3" data-ast="t:task3" x="234" y="114" width="92" height="24" rx="3" ry="3" fill="var(--_gtb)" stroke="var(--_gto)" stroke-width="2"/><rect class="task task0" data-id="task4" data-ast="t:task4" x="341" y="146" width="92" height="24" rx="3" ry="3" fill="var(--_gtb)" stroke="var(--_gto)" stroke-width="2"/><rect class="task task0" data-id="task5" data-ast="t:task5" x="448" y="178" width="92" height="24" rx="3" ry="3" fill="var(--_gtb)" stroke="var(--_gto)" stroke-width="2"/><rect class="task task0" data-id="task6" data-ast="t:task6" x="555" y="210" width="92" height="24" rx="3" ry="3" fill="var(--_gtb)" stroke="var(--_gto)" stroke-width="2"/><rect class="task task0" data-id="task7" data-ast="t:task7" x="662" y="242" width="92" height="24" rx="3" ry="3" fill="var(--_gtb)" stroke="var(--_gto)" stroke-width="2"/><rect class="task task0" data-id="task8" data-ast="t:task8" x="769" y="274" width="56" height="24" rx="3" ry="3" fill="var(--_gtb)" stroke="var(--_gto)" stroke-width="2"/><text class="taskTextOutsideRight taskTextOutside0" data-id="task1" fill="var(--_gtx)" font-size="14" x="117" y="67" text-anchor="start">Sprint 0 Ramp-up</text><text class="taskTextOutsideRight taskTextOutside0" data-id="task2" fill="var(--_gtx)" font-size="14" x="224" y="99" text-anchor="start">Sprint 1 Planning</text><text class="taskTextOutsideRight taskTextOutside0" data-id="task3" fill="var(--_gtx)" font-size="14" x="331" y="131" text-anchor="start">Sprint 2 Core setup</text><text class="taskTextOutsideRight taskTextOutside0" data-id="task4" fill="var(--_gtx)" font-size="14" x="438" y="163" text-anchor="start">Sprint 3 Features</text><text class="taskTextOutsideRight taskTextOutside0" data-id="task5" fill="var(--_gtx)" font-size="14" x="545" y="195" text-anchor="start">Sprint 4 Refinement</text><text class="taskTextOutsideRight taskTextOutside0" data-id="task6" fill="var(--_gtx)" font-size="14" x="652" y="227" text-anchor="start">Sprint 5 UI and performance</text><text class="taskTextOutsideLeft taskTextOutside0" data-id="task7" fill="var(--_gtx)" font-size="14" x="657" y="259" text-anchor="end">Sprint 6 Testing and fixes</text><text class="taskText taskText0" data-id="task8" fill="var(--_gtt)" font-size="14" x="797" y="291" text-anchor="middle">Release</text></g><g><text class="sectionTitle sectionTitle0" data-id="Sprints" data-ast="s:Sprints" fill="var(--_tc)" font-size="14" x="10" y="183" text-anchor="start">Sprints</text></g></svg></div>
+<div class="tw" tabindex="0"><table>
+<thead>
+<tr>
+<th>Gate</th>
+<th>Date</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td>1 May</td>
+<td>Is the team in place and the scope clear?</td>
+</tr>
+<tr>
+<td>1</td>
+<td>22 May</td>
+<td>Are the plan, cost estimate and risks approved?</td>
+</tr>
+<tr>
+<td>2</td>
+<td>3 July</td>
+<td>Mid-review with the client</td>
+</tr>
+<tr>
+<td>3</td>
+<td>14 August</td>
+<td>Customer demo</td>
+</tr>
+<tr>
+<td>4</td>
+<td>4 September</td>
+<td>Is acceptance testing complete?</td>
+</tr>
+<tr>
+<td>5</td>
+<td>18 September</td>
+<td>Is the service ready for production?</td>
+</tr>
+</tbody></table></div>
+<h2 id="cost-estimate">Cost estimate</h2>
+<div class="tw" tabindex="0"><table>
+<thead>
+<tr>
+<th>Role</th>
+<th align="right">Hours</th>
+<th align="right">EUR/h</th>
+<th align="right">Cost (EUR)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Project manager</td>
+<td align="right">150</td>
+<td align="right">90</td>
+<td align="right">13,500</td>
+</tr>
+<tr>
+<td>Product owner</td>
+<td align="right">140</td>
+<td align="right">96</td>
+<td align="right">13,440</td>
+</tr>
+<tr>
+<td>Lead developer</td>
+<td align="right">350</td>
+<td align="right">95</td>
+<td align="right">33,250</td>
+</tr>
+<tr>
+<td>Developer</td>
+<td align="right">230</td>
+<td align="right">88</td>
+<td align="right">20,240</td>
+</tr>
+<tr>
+<td>Security testing</td>
+<td align="right">150</td>
+<td align="right">90</td>
+<td align="right">13,500</td>
+</tr>
+<tr>
+<td>DevOps</td>
+<td align="right">90</td>
+<td align="right">75</td>
+<td align="right">6,750</td>
+</tr>
+<tr>
+<td>Service design</td>
+<td align="right">60</td>
+<td align="right">77</td>
+<td align="right">4,620</td>
+</tr>
+<tr>
+<td>Graphic and UI design</td>
+<td align="right">40</td>
+<td align="right">76</td>
+<td align="right">3,040</td>
+</tr>
+<tr>
+<td>Customer support</td>
+<td align="right">30</td>
+<td align="right">70</td>
+<td align="right">2,100</td>
+</tr>
+<tr>
+<td><strong>Labour in total</strong></td>
+<td align="right"><strong>1,240</strong></td>
+<td align="right"></td>
+<td align="right"><strong>110,440</strong></td>
+</tr>
+<tr>
+<td>Other costs</td>
+<td align="right"></td>
+<td align="right"></td>
+<td align="right">8,400</td>
+</tr>
+<tr>
+<td><strong>Total before VAT</strong></td>
+<td align="right"></td>
+<td align="right"></td>
+<td align="right"><strong>118,840</strong></td>
+</tr>
+</tbody></table></div>
+<p>With 25.5% VAT the total is EUR 149,144.20.</p>
+<h2 id="main-risks">Main risks</h2>
+<p>These risks in the <a href="risk-list.html">risk list</a> were rated highest:</p>
+<div class="tw" tabindex="0"><table>
+<thead>
+<tr>
+<th>Risk</th>
+<th>Impact</th>
+<th>Probability</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Technical problems delay the schedule</td>
+<td>High</td>
+<td>High</td>
+<td>Buffer in the schedule, frequent progress checks</td>
+</tr>
+<tr>
+<td>Payment gateway integration fails</td>
+<td>High</td>
+<td>Medium</td>
+<td>Early testing, an alternative payment method</td>
+</tr>
+<tr>
+<td>Security vulnerabilities in the platform</td>
+<td>High</td>
+<td>Medium</td>
+<td>Regular audits, vulnerability scanning, secure coding practices</td>
+</tr>
+<tr>
+<td>Integration with external services causes problems</td>
+<td>High</td>
+<td>Medium</td>
+<td>Early API tests in sandbox environments</td>
+</tr>
+</tbody></table></div>
+
+<nav class="pn" aria-label="Previous and next document"><span></span><a href="project-plan.html"><small>Next</small>Project plan</a></nav></main></div>
+<footer>Course simulation, JAMK University of Applied Sciences, spring 2026. The company, the team and the client are fictional.</footer></body></html>

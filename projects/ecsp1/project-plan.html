@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#060a13">
+<title>Project plan · ECSP1 project documentation</title><meta name="description" content="ECSP1: project documentation for a planned e-commerce platform. Course simulation at JAMK by Kari Jänkälä.">
+<link rel="stylesheet" href="docs.css"></head><body><a class="skip" href="#content">Skip to content</a>
+<header><div><a class="name" href="index.html">ECSP1 <span>project documentation</span></a><a href="../../">Kari Jänkälä · Portfolio</a></div></header>
+<div class="layout"><aside><nav aria-label="Documents"><ul><li><a href="index.html">Overview</a></li><li><a href="project-plan.html" aria-current="page">Project plan</a><ul class="toc"><li><a href="#1-project-in-general">1. Project in general</a></li><li><a href="#2-project-organization">2. Project organization</a></li><li><a href="#3-project-schedule-and-gate-points">3. Project schedule and Gate points</a></li><li><a href="#4-quality-assurance">4. Quality assurance</a></li><li><a href="#5-the-end-of-the-project">5. The end of the project</a></li></ul></li><li><a href="requirements.html">Requirements</a></li><li><a href="risk-list.html">Risk list</a></li><li><a href="feature-customer-feedback.html">Feature: customer feedback</a></li></ul></nav></aside>
+<main id="content"><h1 id="project-plan">Project plan</h1>
+<div class="tw" tabindex="0"><table class="kv">
+<tbody><tr>
+<td align="center">Document</td>
+<td align="center">Project Plan for ECSP1 V1.0</td>
+</tr>
+<tr>
+<td align="center">Author</td>
+<td align="center">Kari Jänkälä, junior project manager</td>
+</tr>
+<tr>
+<td align="center">Version:</td>
+<td align="center">v1.4</td>
+</tr>
+<tr>
+<td align="center">Date:</td>
+<td align="center">23.3.2026</td>
+</tr>
+</tbody></table></div>
+<h2 id="1-project-in-general">1. Project in general</h2>
+<h3 id="1-1-background-and-starting-points">1.1 Background and starting points</h3>
+<p>The project is about creation of a PrestaShop-based eCommerce platform. PrestaShop is an open source e-commerce solution. Such a service can be distributed with some amount of modification to other companies who want to sell products online. Service must be fast, reliable, easy to maintain and secure enough for transactions.</p>
+<h3 id="1-2-goals-and-tasks">1.2 Goals and tasks</h3>
+<p>The goal of this project is to build an eCommerce service that can be sold further with modifications required by further customers. The team has been provided a PrestaShop service as a baseline for the development of the final product.</p>
+<h4 id="what-and-how">What and How</h4>
+<p>The main task is to containerize PrestaShop and integrate it with MariaDB using Docker Compose. This will allow developers to easily mount their local code into a running container, making real-time changes visible instantly. Additionally, the project will include HTTPS support, authentication mechanisms, and efficient bug tracking to ensure security and stability.</p>
+<h4 id="vision">Vision</h4>
+<p>The future state includes a fully operational and scalable PrestaShop service running in a containerized environment. This setup will support secure online transactions, easy maintenance, and seamless integrations with payment gateways, ensuring a developer-friendly ecosystem that enhances productivity and deployment efficiency, while providing the best service to customers in their shopping experiences.</p>
+<h3 id="1-3-limitations-and-interfaces">1.3 Limitations and interfaces</h3>
+<p>This section defines the limitations and interfaces of the webshop project. This includes specifying external factors that can impact the implementation of the project.</p>
+<p>Limitations:</p>
+<ol>
+<li><strong>Cloud service availability</strong> As the webstore will be running on CSC&#39;s cPouta cloud service, any interruptions to their service are out of our control unless we are to create a backup service to a different server for redundancy&#39;s sake.</li>
+<li><strong>Technological constraints</strong> As the framework is designated by the assignment, the development of the project is tied to limitations that come with PrestaShop, currently unknown.</li>
+<li><strong>Time constraints</strong> As the project has a set starting and ending time over which the time reserved to it is shared with other concurrent coursework, the project features will require prioritization and scaling in relation to the team&#39;s experience and technical proficiency.</li>
+<li><strong>Resource Limitations</strong> Limitations on hardware, software and human resources will impose constraints to the project scope.</li>
+</ol>
+<h3 id="1-4-rights-and-ipr">1.4 Rights and IPR</h3>
+<p>The rights and intellectual property (IP) ownership for the deliverables created in this project are determined by the overarching project agreement. Unless otherwise specified in a separate written contract, the following general principles apply:</p>
+<h4 id="ownership-of-deliverables">Ownership of Deliverables</h4>
+<p>All custom code, documentation, and configurations developed within the scope of this project belong to the project team or commissioning party as defined in the project agreement. Third-party libraries, frameworks, or plugins (e.g., PrestaShop, Docker images, payment gateway modules) remain subject to their respective open-source or commercial licenses.</p>
+<h4 id="licensing">Licensing</h4>
+<p>Any newly created software components or modifications to existing open-source components will be licensed in a manner consistent with the original licenses (e.g., GPL, MIT), unless otherwise agreed. If a specific open-source or proprietary license is chosen for the project’s deliverables, it will be explicitly stated in the project agreement or final documentation.</p>
+<h4 id="use-of-project-outputs">Use of Project Outputs</h4>
+<p>The commissioning party (or investor) may use the project outputs—such as containerized PrestaShop instances and accompanying scripts—internally or commercially, subject to any third-party license restrictions. The project team retains the right to reference non-confidential portions of the work for portfolio or academic demonstration purposes, unless otherwise restricted by a confidentiality clause.</p>
+<h4 id="branding-and-trademarks">Branding and Trademarks</h4>
+<p>Any branding, trademarks, or service marks used within the project remain the property of their respective owners. The project team does not claim ownership of any external brands integrated into the system.</p>
+<h4 id="future-modifications">Future Modifications</h4>
+<p>Should the investor or any subsequent party wish to extend, modify, or re-license the project deliverables, such activities must respect the original license terms and any separate agreements in place.</p>
+<p>In the event of conflicting interpretations or future changes, an addendum or amendment to the project agreement will clarify the allocation of rights and IPR for all parties involved.</p>
+<h3 id="1-5-terms-and-definitions">1.5 Terms and definitions</h3>
+<ul>
+<li>PrestaShop: Open source eCommerce platform used as the technical baseline of the project.</li>
+<li>Docker: Container platform used for development and deployment.</li>
+<li>MariaDB: Database system used by the platform.</li>
+<li>Gate: A formal project checkpoint used to review progress.</li>
+<li>Sprint: A two to three-week project iteration.</li>
+</ul>
+<h3 id="1-6-risk-management">1.6 Risk Management</h3>
+<p>The risks are in a separate <a href="risk-list.html">risk list</a>. The project team reviews them regularly and updates the mitigation actions when needed.</p>
+<h2 id="2-project-organization">2. Project organization</h2>
+<h3 id="2-1-internal-team-organization">2.1 Internal Team Organization</h3>
+<div class="dg" tabindex="0"><svg aria-label="Organisation: the board, the junior project manager and five teams" xmlns="http://www.w3.org/2000/svg" id="d2" class="mermaid mermaid-flowchart" viewBox="0 0 1116 379" width="100%" role="img" aria-roledescription="flowchart" data-mermaid-version="13.0.0" style="min-width:620px;max-width:1116px;--_ff:var(--mermaid-fontFamily,Arial, sans-serif);--_fs:var(--mermaid-fontSize,16px);--_mb:var(--mermaid-mainBkg,var(--_p));--_p:var(--mermaid-primaryColor,#12283d);--_nb:var(--mermaid-nodeBorder,var(--_pb));--_pb:var(--mermaid-primaryBorderColor,#50e7ff);--_nt:var(--mermaid-nodeTextColor,color(from color(from var(--_mb) srgb-linear clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.175001)*1e9,1) 0 0 / 1) srgb calc(0.905882 + -0.866667*r) calc(0.933333 + -0.858824*r) calc(0.956863 + -0.823529*r)));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,#7fa3bd);--_ah:var(--mermaid-arrowheadColor,var(--_l))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_B_PM_0" data-ast="e:B&gt;PM"><path d="M443,123L443,143A5,5 0 0,0 448,148L515,148A5,5 0 0,1 520,153L520,166" fill="none"/><path class="marker" d="M520,173L516,165L524,165Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-dotted" data-id="L_M_PM_0" data-ast="e:M&gt;PM"><path d="M673,123L673,143A5,5 0 0,1 668,148L601,148A5,5 0 0,0 596,153L596,166" stroke-dasharray="2" stroke-linecap="butt" fill="none"/><path class="marker" d="M596,173L592,165L600,165Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_PM_PO_0" data-ast="e:PM&gt;PO"><path d="M512,237L512,250A5,5 0 0,1 507,255L103,255A5,5 0 0,0 98,260L98,283" fill="none"/><path class="marker" d="M98,290L94,282L102,282Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_PM_D_0" data-ast="e:PM&gt;D"><path d="M528,237L528,260A5,5 0 0,1 523,265L333,265A5,5 0 0,0 328,270L328,283" fill="none"/><path class="marker" d="M328,290L324,282L332,282Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_PM_S_0" data-ast="e:PM&gt;S"><path d="M558,237L558,283" fill="none"/><path class="marker" d="M558,290L554,282L562,282Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_PM_U_0" data-ast="e:PM&gt;U"><path d="M588,237L588,260A5,5 0 0,0 593,265L783,265A5,5 0 0,1 788,270L788,283" fill="none"/><path class="marker" d="M788,290L784,282L792,282Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_PM_C_0" data-ast="e:PM&gt;C"><path d="M604,237L604,250A5,5 0 0,0 609,255L1013,255A5,5 0 0,1 1018,260L1018,283" fill="none"/><path class="marker" d="M1018,290L1014,282L1022,282Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"/><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="B" data-ast="n:B" transform="translate(443,65.5)"><rect x="-90" y="-57.5" width="180" height="115" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-28.5">Board: client,</tspan><tspan x="0" y="-11.5">project manager,</tspan><tspan x="0" y="5.5">product owner,</tspan><tspan x="0" y="22.5">key account</tspan><tspan x="0" y="39.5">manager</tspan></text></g><g class="node default" data-id="PM" data-ast="n:PM" transform="translate(558,205)"><rect x="-90" y="-32" width="180" height="64" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-3">Junior project</tspan><tspan x="0" y="14">manager</tspan></text></g><g class="node default" data-id="M" data-ast="n:M" transform="translate(673,82.5)"><rect x="-90" y="-40.5" width="180" height="81" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-11.5">Senior project</tspan><tspan x="0" y="5.5">manager,</tspan><tspan x="0" y="22.5">mentor</tspan></text></g><g class="node default" data-id="PO" data-ast="n:PO" transform="translate(98,313.5)"><rect x="-90" y="-23.5" width="180" height="47" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5.5" text-anchor="middle">Product owner</text></g><g class="node default" data-id="D" data-ast="n:D" transform="translate(328,330.5)"><rect x="-90" y="-40.5" width="180" height="81" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-11.5">Development:</tspan><tspan x="0" y="5.5">lead developer,</tspan><tspan x="0" y="22.5">developer</tspan></text></g><g class="node default" data-id="S" data-ast="n:S" transform="translate(558,330.5)"><rect x="-90" y="-40.5" width="180" height="81" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-11.5">Security:</tspan><tspan x="0" y="5.5">security testing,</tspan><tspan x="0" y="22.5">DevOps</tspan></text></g><g class="node default" data-id="U" data-ast="n:U" transform="translate(788,330.5)"><rect x="-90" y="-40.5" width="180" height="81" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-11.5">UX: service</tspan><tspan x="0" y="5.5">design, graphic</tspan><tspan x="0" y="22.5">and UI design</tspan></text></g><g class="node default" data-id="C" data-ast="n:C" transform="translate(1018,322)"><rect x="-90" y="-32" width="180" height="64" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-3">Customer</tspan><tspan x="0" y="14">support</tspan></text></g></g></svg></div>
+<h3 id="2-2-responsibilities-resources-and-decision-making-process">2.2 Responsibilities, Resources and decision-making process</h3>
+<p>The Junior Project Manager is responsible for daily coordination and operational decisions.
+Product-related priorities are defined by the Product Owner together with the client representative.
+Major scope, budget, and schedule decisions are escalated to the Board.
+The Board approves key Gate decisions and reviews overall project progress.</p>
+<p><strong>Project Team/Group and resources as worktime</strong></p>
+<div class="tw" tabindex="0"><table>
+<thead>
+<tr>
+<th>Role</th>
+<th align="right">Estimated maximum working time</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Junior project manager (my role)</td>
+<td align="right">150 h</td>
+</tr>
+<tr>
+<td>Product owner</td>
+<td align="right">140 h</td>
+</tr>
+<tr>
+<td>Lead developer and architect</td>
+<td align="right">350 h</td>
+</tr>
+<tr>
+<td>Developer</td>
+<td align="right">230 h</td>
+</tr>
+<tr>
+<td>Security testing</td>
+<td align="right">150 h</td>
+</tr>
+<tr>
+<td>DevOps expert</td>
+<td align="right">90 h</td>
+</tr>
+<tr>
+<td>Service design</td>
+<td align="right">60 h</td>
+</tr>
+<tr>
+<td>Graphic and UI design</td>
+<td align="right">40 h</td>
+</tr>
+<tr>
+<td>Customer support</td>
+<td align="right">30 h</td>
+</tr>
+</tbody></table></div>
+<p>A senior project manager acts as mentor and a key account manager supports the project. Their hours are not in the budget.</p>
+<p><strong>Board members:</strong> the client, the junior project manager, the product owner, the key account manager and the senior project manager.</p>
+<h4 id="external-stakeholder-profiles">External Stakeholder Profiles</h4>
+<div class="tw" tabindex="0"><table>
+<thead>
+<tr>
+<th align="center">Name</th>
+<th align="center">Responsibility</th>
+<th align="center">Company/Community</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="center">Business Owners (Merchants)</td>
+<td align="center">Future webshop operators</td>
+<td align="center">Various Businesses</td>
+</tr>
+<tr>
+<td align="center">EU Accessibility &amp; Compliance</td>
+<td align="center">Regulatory requirements</td>
+<td align="center">European Union</td>
+</tr>
+<tr>
+<td align="center">Open Source Community (PrestaShop)</td>
+<td align="center">Platform provider and ecosystem</td>
+<td align="center">PrestaShop</td>
+</tr>
+<tr>
+<td align="center">Future Service Provider (Production)</td>
+<td align="center">Potential hosting &amp; operations partner</td>
+<td align="center">To be defined</td>
+</tr>
+</tbody></table></div>
+<h3 id="2-3-project-steps-and-financial-objectives">2.3.Project Steps and Financial Objectives</h3>
+<p>The project follows an incremental development model using Scrum-based sprints.</p>
+<p>The financial objective is to complete the project within the estimated total work cost defined in the budget.
+All available working hours are allocated to maximize value delivery while staying within resource constraints.</p>
+<p>Each Gate acts as a financial and progress checkpoint:</p>
+<ul>
+<li>GATE 0: Initial planning cost approval</li>
+<li>GATE 1: Budget and project plan approval</li>
+<li>GATE 2–4: Cost control and progress validation</li>
+<li>GATE 5: Final delivery and cost realization</li>
+</ul>
+<p>Budget tracking is done continuously during the project.</p>
+<h3 id="2-4-communication-and-tracking-of-project-progress">2.4.Communication and tracking of project progress</h3>
+<p>The platform for project management will be GitLab, where all the project files, issues and planning will be held. The team is capable to use the necessary tools for delivering the necessary features for the final product. This includes robot frameworks for testing, Docker as a publishing platform etc.</p>
+<p>Updates are frequently published to the team&#39;s status update page. This is team&#39;s way to report the outer world their progress. The final report of the project will be delivered at the end of the Project.</p>
+<h2 id="3-project-schedule-and-gate-points">3. Project schedule and Gate points</h2>
+<h3 id="3-1-gantt">3.1 GANTT</h3>
+<div class="dg" tabindex="0"><svg aria-label="Schedule of the sprints from April to September 2026" xmlns="http://www.w3.org/2000/svg" id="d3" class="mermaid mermaid-gantt" viewBox="0 0 900 356" width="100%" role="img" aria-roledescription="gantt" data-mermaid-version="13.0.0" style="min-width:620px;max-width:900px;--_gtb:var(--mermaid-taskBkgColor,#17597a);--_gto:var(--mermaid-taskBorderColor,#50e7ff);--_gtx:var(--mermaid-taskTextOutsideColor,#e7eef4);--_gb0:var(--mermaid-sectionBkgColor,#0e1b2e);--_tc:var(--mermaid-titleColor,color(from color(from var(--_cb) srgb-linear clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.175001)*1e9,1) 0 0 / 1) srgb calc(0.905882 + -0.866667*r) calc(0.933333 + -0.858824*r) calc(0.956863 + -0.823529*r)));--_cb:var(--mermaid-clusterBkg,var(--_t));--_t:var(--mermaid-tertiaryColor,#0a1322);--_ggc:var(--mermaid-gridColor,#2b4c66);--_tx:var(--mermaid-textColor,#e7eef4);--_ff:var(--mermaid-fontFamily,Arial, sans-serif);--_fs:var(--mermaid-fontSize,16px)" font-family="var(--_ff)" font-size="var(--_fs)"><g class="grid"><g class="tick" opacity="0.8"><line x1="112" y1="306" x2="112" y2="35" stroke="var(--_ggc)"/><text x="112" y="319" fill="var(--_tx)" font-size="10" text-anchor="middle">01.05.</text></g><g class="tick" opacity="0.8"><line x1="270" y1="306" x2="270" y2="35" stroke="var(--_ggc)"/><text x="270" y="319" fill="var(--_tx)" font-size="10" text-anchor="middle">01.06.</text></g><g class="tick" opacity="0.8"><line x1="423" y1="306" x2="423" y2="35" stroke="var(--_ggc)"/><text x="423" y="319" fill="var(--_tx)" font-size="10" text-anchor="middle">01.07.</text></g><g class="tick" opacity="0.8"><line x1="580" y1="306" x2="580" y2="35" stroke="var(--_ggc)"/><text x="580" y="319" fill="var(--_tx)" font-size="10" text-anchor="middle">01.08.</text></g><g class="tick" opacity="0.8"><line x1="738" y1="306" x2="738" y2="35" stroke="var(--_ggc)"/><text x="738" y="319" fill="var(--_tx)" font-size="10" text-anchor="middle">01.09.</text></g></g><g><rect class="section section0" x="0" y="48" width="862.5" height="32" fill="var(--_gb0)" stroke="none" opacity="0.2"/><rect class="section section0" x="0" y="80" width="862.5" height="32" fill="var(--_gb0)" stroke="none" opacity="0.2"/><rect class="section section0" x="0" y="112" width="862.5" height="32" fill="var(--_gb0)" stroke="none" opacity="0.2"/><rect class="section section0" x="0" y="144" width="862.5" height="32" fill="var(--_gb0)" stroke="none" opacity="0.2"/><rect class="section section0" x="0" y="176" width="862.5" height="32" fill="var(--_gb0)" stroke="none" opacity="0.2"/><rect class="section section0" x="0" y="208" width="862.5" height="32" fill="var(--_gb0)" stroke="none" opacity="0.2"/><rect class="section section0" x="0" y="240" width="862.5" height="32" fill="var(--_gb0)" stroke="none" opacity="0.2"/><rect class="section section0" x="0" y="272" width="862.5" height="32" fill="var(--_gb0)" stroke="none" opacity="0.2"/></g><g><rect class="task task0" data-id="task1" data-ast="t:task1" x="20" y="50" width="92" height="24" rx="3" ry="3" fill="var(--_gtb)" stroke="var(--_gto)" stroke-width="2"/><rect class="task task0" data-id="task2" data-ast="t:task2" x="127" y="82" width="92" height="24" rx="3" ry="3" fill="var(--_gtb)" stroke="var(--_gto)" stroke-width="2"/><rect class="task task0" data-id="task3" data-ast="t:task3" x="234" y="114" width="92" height="24" rx="3" ry="3" fill="var(--_gtb)" stroke="var(--_gto)" stroke-width="2"/><rect class="task task0" data-id="task4" data-ast="t:task4" x="341" y="146" width="92" height="24" rx="3" ry="3" fill="var(--_gtb)" stroke="var(--_gto)" stroke-width="2"/><rect class="task task0" data-id="task5" data-ast="t:task5" x="448" y="178" width="92" height="24" rx="3" ry="3" fill="var(--_gtb)" stroke="var(--_gto)" stroke-width="2"/><rect class="task task0" data-id="task6" data-ast="t:task6" x="555" y="210" width="92" height="24" rx="3" ry="3" fill="var(--_gtb)" stroke="var(--_gto)" stroke-width="2"/><rect class="task task0" data-id="task7" data-ast="t:task7" x="662" y="242" width="92" height="24" rx="3" ry="3" fill="var(--_gtb)" stroke="var(--_gto)" stroke-width="2"/><rect class="task task0" data-id="task8" data-ast="t:task8" x="769" y="274" width="56" height="24" rx="3" ry="3" fill="var(--_gtb)" stroke="var(--_gto)" stroke-width="2"/><text class="taskTextOutsideRight taskTextOutside0" data-id="task1" fill="var(--_gtx)" font-size="14" x="117" y="67" text-anchor="start">Sprint 0 Ramp-up</text><text class="taskTextOutsideRight taskTextOutside0" data-id="task2" fill="var(--_gtx)" font-size="14" x="224" y="99" text-anchor="start">Sprint 1 Planning</text><text class="taskTextOutsideRight taskTextOutside0" data-id="task3" fill="var(--_gtx)" font-size="14" x="331" y="131" text-anchor="start">Sprint 2 Core setup</text><text class="taskTextOutsideRight taskTextOutside0" data-id="task4" fill="var(--_gtx)" font-size="14" x="438" y="163" text-anchor="start">Sprint 3 Features</text><text class="taskTextOutsideRight taskTextOutside0" data-id="task5" fill="var(--_gtx)" font-size="14" x="545" y="195" text-anchor="start">Sprint 4 Refinement</text><text class="taskTextOutsideRight taskTextOutside0" data-id="task6" fill="var(--_gtx)" font-size="14" x="652" y="227" text-anchor="start">Sprint 5 UI and performance</text><text class="taskTextOutsideLeft taskTextOutside0" data-id="task7" fill="var(--_gtx)" font-size="14" x="657" y="259" text-anchor="end">Sprint 6 Testing and fixes</text><text class="taskTextOutsideLeft taskTextOutside0" data-id="task8" fill="var(--_gtx)" font-size="14" x="764" y="291" text-anchor="end">Release preparation</text></g></svg></div>
+<h4 id="sprints-and-gates">Sprints and gates</h4>
+<h5 id="sprint-0-gate-0-13-4-2026-1-5-2026">Sprint 0 – GATE 0 – 13.4.2026 – 1.5.2026</h5>
+<p><strong>Goal:</strong> Project RampUp completed</p>
+<ul>
+<li>Team established</li>
+<li>Roles confirmed</li>
+<li>Initial backlog created</li>
+<li>Project scope clarified</li>
+</ul>
+<h5 id="sprint-1-gate-1-4-5-2026-22-5-2026">Sprint 1 – GATE 1 – 4.5.2026 – 22.5.2026</h5>
+<p><strong>Goal:</strong> Planning phase completed</p>
+<ul>
+<li>Project plan finalized</li>
+<li>Cost estimation prepared</li>
+<li>Risks identified</li>
+<li>Approved by Steering Group</li>
+</ul>
+<h5 id="sprint-2-25-5-2026-12-6-2026">Sprint 2 – 25.5.2026 – 12.6.2026</h5>
+<p>Core platform setup (PrestaShop installation, infrastructure base)</p>
+<h5 id="sprint-3-gate-2-15-6-2026-3-7-2026">Sprint 3 – GATE 2 – 15.6.2026 – 3.7.2026</h5>
+<p><strong>Goal:</strong> Mid-review with client</p>
+<ul>
+<li>Core features implemented</li>
+<li>Initial integrations working</li>
+<li>Progress reviewed with client</li>
+<li>Adjustments agreed</li>
+</ul>
+<h5 id="sprint-4-6-7-2026-24-7-2026">Sprint 4 – 6.7.2026 – 24.7.2026</h5>
+<p>Feature refinement and accessibility improvements</p>
+<h5 id="sprint-5-gate-3-27-7-2026-14-8-2026">Sprint 5 – GATE 3 – 27.7.2026 – 14.8.2026</h5>
+<p><strong>Goal:</strong> Customer demo</p>
+<ul>
+<li>UI demonstration</li>
+<li>Performance review</li>
+<li>Feedback collected</li>
+</ul>
+<h5 id="sprint-6-gate-4-17-8-2026-4-9-2026">Sprint 6 – GATE 4 – 17.8.2026 – 4.9.2026</h5>
+<p><strong>Goal:</strong> Acceptance testing completed</p>
+<ul>
+<li>Security testing finished</li>
+<li>Performance validation</li>
+<li>Critical bugs resolved</li>
+</ul>
+<h5 id="release-phase-gate-5-7-9-2026-18-9-2026">Release Phase – GATE 5 – 7.9.2026 – 18.9.2026</h5>
+<p><strong>Goal:</strong> Service live in production</p>
+<ul>
+<li>Deployment completed</li>
+<li>SLA verification</li>
+<li>Service officially launched</li>
+</ul>
+<h3 id="3-2-project-preliminary-cost-estimate-budget">3.2 Project preliminary cost estimate (Budget)</h3>
+<div class="tw" tabindex="0"><table>
+<thead>
+<tr>
+<th>Role</th>
+<th align="right">S0</th>
+<th align="right">S1</th>
+<th align="right">S2</th>
+<th align="right">S3</th>
+<th align="right">S4</th>
+<th align="right">S5</th>
+<th align="right">S6</th>
+<th align="right">Release</th>
+<th align="right">Hours</th>
+<th align="right">EUR/h</th>
+<th align="right">EUR</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Project manager</td>
+<td align="right">30</td>
+<td align="right">30</td>
+<td align="right">25</td>
+<td align="right">20</td>
+<td align="right">20</td>
+<td align="right">5</td>
+<td align="right">10</td>
+<td align="right">10</td>
+<td align="right">150</td>
+<td align="right">90</td>
+<td align="right">13,500</td>
+</tr>
+<tr>
+<td>Product owner</td>
+<td align="right">30</td>
+<td align="right">30</td>
+<td align="right">25</td>
+<td align="right">20</td>
+<td align="right">15</td>
+<td align="right">10</td>
+<td align="right">5</td>
+<td align="right">5</td>
+<td align="right">140</td>
+<td align="right">96</td>
+<td align="right">13,440</td>
+</tr>
+<tr>
+<td>Lead developer</td>
+<td align="right">10</td>
+<td align="right">20</td>
+<td align="right">75</td>
+<td align="right">85</td>
+<td align="right">75</td>
+<td align="right">45</td>
+<td align="right">30</td>
+<td align="right">10</td>
+<td align="right">350</td>
+<td align="right">95</td>
+<td align="right">33,250</td>
+</tr>
+<tr>
+<td>Developer</td>
+<td align="right">0</td>
+<td align="right">25</td>
+<td align="right">65</td>
+<td align="right">65</td>
+<td align="right">40</td>
+<td align="right">20</td>
+<td align="right">10</td>
+<td align="right">5</td>
+<td align="right">230</td>
+<td align="right">88</td>
+<td align="right">20,240</td>
+</tr>
+<tr>
+<td>Security testing</td>
+<td align="right">0</td>
+<td align="right">10</td>
+<td align="right">20</td>
+<td align="right">35</td>
+<td align="right">35</td>
+<td align="right">25</td>
+<td align="right">20</td>
+<td align="right">5</td>
+<td align="right">150</td>
+<td align="right">90</td>
+<td align="right">13,500</td>
+</tr>
+<tr>
+<td>DevOps</td>
+<td align="right">0</td>
+<td align="right">10</td>
+<td align="right">20</td>
+<td align="right">20</td>
+<td align="right">15</td>
+<td align="right">5</td>
+<td align="right">5</td>
+<td align="right">15</td>
+<td align="right">90</td>
+<td align="right">75</td>
+<td align="right">6,750</td>
+</tr>
+<tr>
+<td>Service design</td>
+<td align="right">20</td>
+<td align="right">20</td>
+<td align="right">10</td>
+<td align="right">5</td>
+<td align="right">3</td>
+<td align="right">2</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">60</td>
+<td align="right">77</td>
+<td align="right">4,620</td>
+</tr>
+<tr>
+<td>Graphic and UI design</td>
+<td align="right">0</td>
+<td align="right">5</td>
+<td align="right">10</td>
+<td align="right">10</td>
+<td align="right">8</td>
+<td align="right">5</td>
+<td align="right">2</td>
+<td align="right">0</td>
+<td align="right">40</td>
+<td align="right">76</td>
+<td align="right">3,040</td>
+</tr>
+<tr>
+<td>Customer support</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">5</td>
+<td align="right">5</td>
+<td align="right">5</td>
+<td align="right">5</td>
+<td align="right">10</td>
+<td align="right">30</td>
+<td align="right">70</td>
+<td align="right">2,100</td>
+</tr>
+<tr>
+<td><strong>Labour in total</strong></td>
+<td align="right"></td>
+<td align="right"></td>
+<td align="right"></td>
+<td align="right"></td>
+<td align="right"></td>
+<td align="right"></td>
+<td align="right"></td>
+<td align="right"></td>
+<td align="right"><strong>1240</strong></td>
+<td align="right"></td>
+<td align="right"><strong>110,440</strong></td>
+</tr>
+</tbody></table></div>
+<p>Other costs are EUR 8,400. The total is EUR 118,840 before VAT and EUR 149,144.20 with 25.5% VAT.</p>
+<h2 id="4-quality-assurance">4. Quality assurance</h2>
+<p>Quality assurance is implemented through continuous testing, code reviews, and CI/CD automation.</p>
+<p>Key quality practices include:</p>
+<ul>
+<li>Automated testing using Robot Framework</li>
+<li>CI/CD pipeline validation for each commit</li>
+<li>Code reviews via GitLab merge requests</li>
+<li>Security testing during later phases</li>
+<li>Performance validation before release</li>
+</ul>
+<p>Quality is verified at each Gate and sprint review.</p>
+<h3 id="4-1-approval-of-intermediate-and-results">4.1 Approval of intermediate and results</h3>
+<p>Intermediate results are reviewed at the defined Gate points and during sprint reviews.
+Final acceptance is performed during the testing and release phases.</p>
+<h3 id="4-2-manage-changes">4.2 Manage changes</h3>
+<p>Changes to project practices, scope, or priorities are discussed during retrospectives and sprint planning meetings.
+Major changes affecting scope, budget, or schedule are escalated to the Board for approval.</p>
+<h3 id="4-3-documentation">4.3 Documentation</h3>
+<p>Documents will be saved and shared in the Team&#39;s git-repositories. Base-line is that the people working a feature are also responsible with the documentation of the project.</p>
+<h3 id="4-4-risk-management">4.4 Risk management</h3>
+<p>See the <a href="risk-list.html">risk list</a>.</p>
+<h3 id="4-5-reviewing-policy">4.5 Reviewing Policy</h3>
+<p>Sprint reviews will be done at the end of each Sprint, where issue backlogs will be checked.</p>
+<h3 id="4-6-plans-for-review-and-updating">4.6 Plans for review and updating</h3>
+<p>The project plan is reviewed and updated when significant changes occur in scope, schedule, resources, or risks.
+At minimum, the plan is reviewed at each major Gate.</p>
+<h2 id="5-the-end-of-the-project">5. The end of the project</h2>
+<h3 id="5-1-delivery-of-the-end-product-introduction">5.1 Delivery of the end product, introduction</h3>
+<p>The outcome of the project will be delivered until the deadline as planned with needed documentation.</p>
+<h3 id="5-2-official-termination-of-the-project">5.2 Official termination of the project</h3>
+<p>The project officially ends in September 2026, when the planned release phase and final reporting have been completed.</p>
+<h3 id="5-3-project-final-report">5.3 Project Final Report</h3>
+<p>The project final report summarizes the project outcome, key deliverables, budget estimation, risks, and lessons learned.</p>
+
+<nav class="pn" aria-label="Previous and next document"><a href="index.html"><small>Previous</small>Overview</a><a href="requirements.html"><small>Next</small>Requirements</a></nav></main></div>
+<footer>Course simulation, JAMK University of Applied Sciences, spring 2026. The company, the team and the client are fictional.</footer></body></html>
